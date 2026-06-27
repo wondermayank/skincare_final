@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Routine — Care Helper</title>
+<meta name="description" content="Your personalized weekly skincare routine, hair wash schedule, makeup tutorial, do/don't list, and AI ritual chat — generated from your quiz answers.">
+<meta property="og:title" content="My Routine — Care Helper">
+<meta property="og:description" content="Your personalised weekly skincare and hair routine, makeup tutorial, and an AI chat that knows your plan.">
+<meta property="og:url" content="https://wondermayank.github.io/care/index.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wondermayank.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="https://wondermayank.github.io/favicon.svg">
+<link rel="stylesheet" href="style.css">
+
+<!-- Groq credentials, injected at deploy time by GitHub Actions (see .github/workflows/deploy.yml) -->
+<meta name="groq-key" content="__GROQ_API_KEY__">
+<meta name="groq-model" content="__GROQ_MODEL__">
+</head>
+<body data-page="dashboard">
+
+<div id="loading-screen">
+  <svg class="loader-ring" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20"></circle></svg>
+</div>
+
+<header class="top-nav">
+  <div class="wrap flex items-center justify-between" style="width:100%;">
+    <a href="home.html" class="brand"></a>
+    <nav class="nav-links" id="nav-links"></nav>
+  </div>
+</header>
+
+<main id="dashboard-root">
+
+  <section class="section section--light">
+    <div class="wrap">
+      <div id="profile-summary"></div>
+    </div>
+  </section>
+
+  <section class="section section--parchment hidden" id="routine-section">
+    <div class="wrap">
+      <p class="label-uppercase" style="color:var(--primary);">Skin Care</p>
+      <h2 class="display-md mt-md mb-lg">Your weekly skincare routine</h2>
+      <div class="card" style="overflow-x:auto; padding:0;">
+        <table class="routine-table" id="routine-table"></table>
+      </div>
+      <p class="caption mt-md" id="treatment-note"></p>
+    </div>
+  </section>
+
+  <section class="section section--light hidden" id="dodont-section">
+    <div class="wrap">
+      <h2 class="display-md mb-lg">Do's and don'ts for you</h2>
+      <div class="grid grid-2">
+        <div>
+          <h3 class="title-md mb-md flex items-center gap-xs" style="color:var(--success);">Do</h3>
+          <div id="do-list"></div>
+        </div>
+        <div>
+          <h3 class="title-md mb-md flex items-center gap-xs" style="color:var(--error);">Don't</h3>
+          <div id="dont-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark hidden" id="hair-section">
+    <div class="wrap">
+      <p class="label-uppercase" style="color:var(--primary);">Hair Care</p>
+      <h2 class="display-md mt-md mb-lg">Your hair wash schedule</h2>
+      <div id="hair-content"></div>
+    </div>
+  </section>
+
+  <section class="section section--parchment hidden" id="makeup-section">
+    <div class="wrap">
+      <p class="label-uppercase" style="color:var(--primary);">Makeup</p>
+      <div id="makeup-content"></div>
+    </div>
+  </section>
+
+  <section class="section section--light hidden" id="bath-section">
+    <div class="wrap">
+      <h2 class="display-md mb-lg">Bath & personal care picks</h2>
+      <div class="grid grid-2">
+        <div>
+          <h3 class="title-md mb-md">Bath & body</h3>
+          <div class="grid grid-2" id="bath-grid"></div>
+        </div>
+        <div>
+          <h3 class="title-md mb-md">Personal care</h3>
+          <div class="grid grid-2" id="personal-care-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark hidden" id="ritual-ai-section">
+    <div class="wrap">
+      <p class="label-uppercase" style="color:var(--primary);">Ask Ritual AI</p>
+      <h2 class="display-md mt-md mb-sm">Questions about your plan?</h2>
+      <p class="body-light mb-lg" style="max-width:520px;">Ask about any ingredient, product order, or skincare concern — Ritual AI gives honest, science-backed answers tailored to your profile above.</p>
+
+      <div class="ai-chat-box">
+        <div class="ai-chat-header">
+          <div class="ai-avatar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div>
+            <div class="ai-chat-name">Ritual AI</div>
+            <div class="ai-chat-status">Ask anything about your routine or ingredients</div>
+          </div>
+        </div>
+        <div class="ai-chat-body" id="chat-body">
+          <div class="chat-msg ai">
+            <div class="ai-avatar" style="width:32px;height:32px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="chat-bubble">Hi! I've read your plan above. Ask me about any ingredient, product order, or skincare concern — I'll give you honest, science-backed answers.</div>
+          </div>
+        </div>
+        <div class="ai-chat-input">
+          <input type="text" id="chat-input" placeholder="Ask about niacinamide, retinol, SPF order…" onkeydown="if(event.key==='Enter')sendRitualChat()" aria-label="Ask Ritual AI">
+          <button onclick="sendRitualChat()" id="chat-send-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Ask
+          </button>
+        </div>
+      </div>
+      <p class="ai-disclaimer" style="color:rgba(255,255,255,0.45);max-width:560px;margin-top:var(--sp-sm);">Ritual AI gives general education, not medical or dermatological advice. For persistent or severe skin concerns, see a dermatologist.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Care Helper</h4>
+        <a href="home.html">Home</a>
+        <a href="index.html">My Routine</a>
+        <a href="products.html">Product Library</a>
+        <a href="ingredients.html">Ingredient Science</a>
+        <a href="colors.html">Outfit Colour Finder</a>
+      </div>
+      <div class="footer-col">
+        <h4>This Plan</h4>
+        <a href="home.html?edit=true">Edit my answers</a>
+        <a href="home.html">Switch profile</a>
+        <a href="products.html">Browse all products</a>
+      </div>
+      <div class="footer-col">
+        <h4>Good To Know</h4>
+        <span class="fine-print" style="display:block;margin-bottom:8px;">Routines and Ritual AI replies are general guidance, not medical or dermatological advice.</span>
+        <span class="fine-print" style="display:block;">Always patch-test a new product for 48 hours before full use.</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="fine-print">© 2026 Care Helper. Icons by Lucide (ISC License). All data stored locally in your browser — nothing is sent to a server.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="db-skin-types.js"></script>
+<script src="db-skin-issues.js"></script>
+<script src="db-unsuitable-items.js"></script>
+<script src="db-skin-products.js"></script>
+<script src="db-hair-types.js"></script>
+<script src="db-hair-products.js"></script>
+<script src="db-bath-products.js"></script>
+<script src="db-personal-care.js"></script>
+<script src="db-makeup-products.js"></script>
+<script src="db-makeup-tutorials.js"></script>
+<script src="db-preferences.js"></script>
+<script src="icons.js"></script>
+<script src="store.js"></script>
+<script src="theme.js"></script>
+<script src="routine-engine.js"></script>
+<script src="ai.js"></script>
+<script src="nav.js"></script>
+<script src="dashboard.js"></script>
+<script>
+async function sendRitualChat() {
+  const input = document.getElementById("chat-input");
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = "";
+
+  appendRitualChat("user", msg);
+
+  const btn = document.getElementById("chat-send-btn");
+  btn.disabled = true;
+  const typingBubble = appendRitualChat("ai", "Thinking…", true);
+
+  const profile = chStoreGetCurrentProfile();
+  const reply = await chSendChatMessage(msg, profile);
+
+  typingBubble.classList.remove("typing");
+  typingBubble.textContent = reply;
+  btn.disabled = false;
+  const body = document.getElementById("chat-body");
+  body.scrollTop = body.scrollHeight;
+}
+
+function appendRitualChat(role, text, typing) {
+  const body = document.getElementById("chat-body");
+  const wrap = document.createElement("div");
+  wrap.className = `chat-msg ${role}`;
+  if (role === "ai") {
+    const av = document.createElement("div");
+    av.className = "ai-avatar";
+    av.style.cssText = "width:32px;height:32px;";
+    av.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+    wrap.appendChild(av);
+  }
+  const bubble = document.createElement("div");
+  bubble.className = `chat-bubble${typing ? " typing" : ""}`;
+  bubble.textContent = text;
+  wrap.appendChild(bubble);
+  body.appendChild(wrap);
+  body.scrollTop = body.scrollHeight;
+  return bubble;
+}
+</script>
+</body>
+</html>
