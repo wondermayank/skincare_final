@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingredient Science — Care Helper</title>
+<meta name="description" content="A searchable guide to the most-used skincare actives — niacinamide, retinol, vitamin C, ceramides and more — what they do, who they're for, and when to use them.">
+<meta property="og:title" content="Ingredient Science — Care Helper">
+<meta property="og:description" content="Know what you're putting on your face. A plain-language, honest guide to the skincare actives that actually work.">
+<meta property="og:url" content="https://wondermayank.github.io/care/ingredients.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wondermayank.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ingredient Science — Care Helper">
+<meta name="twitter:description" content="A searchable guide to the skincare actives that actually work, and who they're for.">
+<meta name="twitter:image" content="https://wondermayank.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="https://wondermayank.github.io/favicon.svg">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Ingredient Science — Care Helper",
+      "url": "https://wondermayank.github.io/care/ingredients.html",
+      "description": "A searchable database of the most-used skincare actives, what they do, who they're for, and when to use them.",
+      "isPartOf": { "@type": "WebApplication", "name": "Care Helper" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Can I use retinol and niacinamide together?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The old concern about niacinamide converting retinol into niacin has been debunked at the concentrations found in skincare. Apply retinol first, let it absorb, then apply niacinamide." } },
+        { "@type": "Question", "name": "Do I need SPF every day, even indoors?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. UVA rays that cause premature ageing and pigmentation pass through glass windows. Daily broad-spectrum SPF 30+ as the last step of a morning routine is the single most effective anti-ageing habit." } },
+        { "@type": "Question", "name": "What order should skincare products be applied in?", "acceptedAnswer": { "@type": "Answer", "text": "Thinnest to thickest texture: cleanser, toner or essence, serum, eye cream, moisturiser, then SPF in the morning. Wait 30-60 seconds between steps for better absorption." } },
+        { "@type": "Question", "name": "How long until a new skincare routine shows results?", "acceptedAnswer": { "@type": "Answer", "text": "Hydration improves within days, barrier repair takes 2-4 weeks, acne reduction takes 4-8 weeks, and pigmentation fading or retinol benefits take 12+ weeks. Give any routine at least 28 days before judging it." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="ingredients">
+
+<div id="loading-screen">
+  <svg class="loader-ring" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20"></circle></svg>
+</div>
+
+<header class="top-nav">
+  <div class="wrap flex items-center justify-between" style="width:100%;">
+    <a href="home.html" class="brand"></a>
+    <nav class="nav-links" id="nav-links"></nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section section--parchment" style="padding-bottom:var(--sp-lg);">
+    <div class="wrap">
+      <p class="label-uppercase" style="color:var(--primary);">Ingredient Science</p>
+      <h1 class="display-md mt-sm mb-sm">Know what you're putting on your face</h1>
+      <p class="body-light" style="max-width:560px;">A plain-language guide to the most-used skincare actives — what they actually do, who they're best for, and when evidence is strong versus still mixed.</p>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="wrap">
+      <div class="search-bar">
+        <input type="text" id="ingredient-search" placeholder="Search ingredients — niacinamide, retinol, ceramide…" oninput="filterIngredients()" aria-label="Search ingredients">
+      </div>
+      <p class="caption mb-md" id="results-count"></p>
+      <div class="ingredients-grid" id="ingredients-grid"></div>
+    </div>
+  </section>
+
+  <section class="section section--parchment">
+    <div class="wrap">
+      <div style="text-align:center;">
+        <p class="label-uppercase" style="color:var(--primary);">Common Questions</p>
+        <h2 class="display-md mt-sm mb-lg">Skincare, demystified</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Should I moisturise if my skin is oily?
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes — always. Skipping moisturiser on oily skin can trigger more oil production to compensate. Choose a lightweight, oil-free gel moisturiser with niacinamide or hyaluronic acid rather than a heavy cream. Proper hydration actually helps regulate sebum over time.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Can I use retinol and niacinamide together?
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes — they work well together. An older concern about niacinamide converting retinol into niacin (causing flushing) has been debunked at the concentrations found in skincare products. Niacinamide can even soothe the irritation that comes with starting retinol. Apply retinol first, let it absorb, then niacinamide.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Do I really need SPF every single day?
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes, even indoors. UVA rays that cause premature ageing and hyperpigmentation pass straight through glass windows. Consistent daily SPF is the single most impactful long-term step for your skin, more so than any serum. Use SPF 30+, broad-spectrum, as the final step of your morning routine.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            What order should I apply my skincare?
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">The golden rule: thinnest to thickest texture. Morning: cleanser, toner or essence, serum, eye cream, moisturiser, SPF. Night: cleanser, exfoliant (2-3x weekly), treatment serum, moisturiser. Wait 30-60 seconds between steps. SPF always goes last in the morning, never under moisturiser.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            How long until I see results from a new routine?
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Patience is the most important skincare ingredient. Hydration improves within days. Barrier repair takes 2-4 weeks. Acne reduction with salicylic acid or niacinamide takes 4-8 weeks. Pigmentation fading and retinol benefits take 12+ weeks. Introduce one new product at a time and stay consistent for at least 28 days before judging results.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            Is the 10-step Korean skincare routine necessary?
+            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">No — more steps don't mean better results. The K-beauty philosophy is about layering light hydration, not using every step daily. A well-chosen 3-5 step routine beats an inconsistent 10-step one. The non-negotiables are cleanser, moisturiser, and SPF in the morning — everything else depends on your specific concerns.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" style="text-align:center;">
+    <div class="wrap">
+      <h2 class="display-md mb-sm">Want a routine built around these actives?</h2>
+      <p class="body-light mb-lg" style="max-width:480px;margin:0 auto var(--sp-lg);">Answer a short quiz and get a personalised weekly plan that already accounts for what you can and can't use.</p>
+      <a href="home.html#quiz-section" class="btn btn-secondary-on-dark">Build My Routine</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Care Helper</h4>
+        <a href="home.html">Home</a>
+        <a href="dashboard.html">My Routine</a>
+        <a href="products.html">Product Library</a>
+        <a href="ingredients.html">Ingredient Science</a>
+        <a href="colors.html">Outfit Colour Finder</a>
+      </div>
+      <div class="footer-col">
+        <h4>wondermayank</h4>
+        <a href="https://wondermayank.indevs.in">Portfolio</a>
+        <a href="https://wondermayank.github.io/">wondermayank.github.io</a>
+        <a href="https://wondermayank.github.io/contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Good To Know</h4>
+        <span class="fine-print" style="display:block;margin-bottom:8px;">This guide is general education, not medical or dermatological advice.</span>
+        <span class="fine-print" style="display:block;">Always patch-test a new product for 48 hours before full use.</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="fine-print">© 2026 Care Helper · by wondermayank. Icons by Lucide (ISC License). All data stored locally in your browser — nothing is sent to a server.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="db-ingredients.js"></script>
+<script src="icons.js"></script>
+<script src="store.js"></script>
+<script src="theme.js"></script>
+<script src="nav.js"></script>
+<script>
+function escHtml(str) {
+  return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function renderIngredients(filter) {
+  filter = (filter || "").toLowerCase().trim();
+  const grid = document.getElementById("ingredients-grid");
+  const count = document.getElementById("results-count");
+
+  const filtered = DB_INGREDIENTS.filter(ing =>
+    !filter ||
+    ing.name.toLowerCase().includes(filter) ||
+    (ing.also || "").toLowerCase().includes(filter) ||
+    ing.desc.toLowerCase().includes(filter) ||
+    ing.bestFor.some(t => t.toLowerCase().includes(filter))
+  );
+
+  if (count) count.textContent = `${filtered.length} ingredient${filtered.length !== 1 ? "s" : ""}`;
+
+  grid.innerHTML = filtered.map(ing => `
+    <div class="ingredient-card">
+      <div class="ingredient-card-top">
+        <div class="ingredient-letter">${escHtml(ing.letter)}</div>
+        <div class="ingredient-badges">
+          ${ing.badges.map(b => `<span class="badge badge-${b.type}">${escHtml(b.label)}</span>`).join("")}
+        </div>
+      </div>
+      <div class="ingredient-name">${escHtml(ing.name)}</div>
+      ${ing.also ? `<div class="ingredient-also">${escHtml(ing.also)}</div>` : ""}
+      <div class="ingredient-desc">${escHtml(ing.desc)}</div>
+      <div class="ingredient-best-for">Best for</div>
+      <div class="skin-tags">${ing.bestFor.map(t => `<span class="skin-tag">${escHtml(t)}</span>`).join("")}</div>
+    </div>
+  `).join("") || `<div class="no-results">No ingredients found matching that search.</div>`;
+}
+
+function filterIngredients() {
+  renderIngredients(document.getElementById("ingredient-search").value);
+}
+
+function toggleFaq(btn) {
+  const item = btn.closest(".faq-item");
+  const isOpen = item.classList.contains("open");
+  document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+  if (!isOpen) item.classList.add("open");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  renderIngredients("");
+});
+</script>
+</body>
+</html>

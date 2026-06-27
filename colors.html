@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outfit Colour Finder — Care Helper</title>
+<meta name="description" content="Find your seasonal colour palette from your skin tone and undertone, then get outfit pairings and styling tips that actually flatter you.">
+<meta property="og:title" content="Outfit Colour Finder — Care Helper">
+<meta property="og:description" content="Pick your skin tone and undertone to get a seasonal colour palette, outfit pairings, and styling tips made for you.">
+<meta property="og:url" content="https://wondermayank.github.io/care/colors.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://wondermayank.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Outfit Colour Finder — Care Helper">
+<meta name="twitter:description" content="Find your seasonal colour palette and get outfit pairings that flatter your natural colouring.">
+<meta name="twitter:image" content="https://wondermayank.github.io/og-image.png">
+<link rel="icon" type="image/svg+xml" href="https://wondermayank.github.io/favicon.svg">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Outfit Colour Finder — Care Helper",
+      "url": "https://wondermayank.github.io/care/colors.html",
+      "description": "Find your seasonal colour palette from your skin tone and undertone, then get outfit pairings and styling tips."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the difference between overtone and undertone?", "acceptedAnswer": { "@type": "Answer", "text": "Overtone is the outer visible skin colour — fair, medium, tan, or deep. Undertone is the hidden base beneath it — warm, cool, neutral, or olive. Styling relies mainly on undertone because it doesn't change with a tan and dictates which colours harmonise with your features." } },
+        { "@type": "Question", "name": "How do I find my undertone at home?", "acceptedAnswer": { "@type": "Answer", "text": "Check the veins on your inner wrist in natural light: green veins suggest a warm undertone, blue or purple veins suggest cool, and a mix suggests neutral. The 5-question quiz on this page gives a more thorough read." } },
+        { "@type": "Question", "name": "What is seasonal colour analysis?", "acceptedAnswer": { "@type": "Answer", "text": "Seasonal colour analysis groups skin tones and undertones into twelve seasonal types — Spring, Summer, Autumn, and Winter, each with Light, True, Warm, Cool, Soft, or Deep variants — and matches each to a flattering wardrobe palette." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="colors">
+
+<div id="loading-screen">
+  <svg class="loader-ring" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20"></circle></svg>
+</div>
+
+<header class="top-nav">
+  <div class="wrap flex items-center justify-between" style="width:100%;">
+    <a href="home.html" class="brand"></a>
+    <nav class="nav-links" id="nav-links"></nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="section section--parchment" style="padding-bottom:var(--sp-lg);">
+    <div class="wrap">
+      <p class="label-uppercase" style="color:var(--primary);">Bonus Tool</p>
+      <h1 class="display-md mt-sm mb-sm">Outfit Colour Finder</h1>
+      <p class="body-light" style="max-width:560px;">Pick your skin tone and undertone to get a seasonal colour palette — with outfit pairings, colours to avoid, and styling tips made for you.</p>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="wrap">
+      <div class="grid grid-2" style="align-items:start;">
+
+        <!-- LEFT: Input -->
+        <div>
+          <div class="card">
+            <p class="label-uppercase mb-md">Step 1 · Your skin tone</p>
+            <div class="tone-grid" id="tone-grid" role="radiogroup" aria-label="Select your skin tone"></div>
+            <p class="tone-label" id="tone-selected-label">Tap a swatch closest to your natural skin colour.</p>
+          </div>
+
+          <div class="card mt-lg">
+            <p class="label-uppercase mb-md">Step 2 · Your undertone</p>
+            <div class="undertone-row" id="undertone-row" role="radiogroup" aria-label="Select your undertone"></div>
+            <p class="caption mt-md">Not sure? Check the veins on your inner wrist in natural light — green leans warm, blue/purple leans cool. Or use the <a href="#quiz" style="color:var(--primary);font-weight:600;">5-question quiz</a> below.</p>
+          </div>
+
+          <button class="btn btn-primary btn-block mt-lg" id="analyze-btn" onclick="findMyPalette()">
+            <svg class="icon" viewBox="0 0 24 24" width="18" height="18"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+            Get My Outfit Palette
+          </button>
+        </div>
+
+        <!-- RIGHT: Result -->
+        <div id="result-panel">
+          <div class="empty-result">
+            <svg class="icon icon-xl" viewBox="0 0 24 24" style="color:var(--hairline-strong);margin-bottom:var(--sp-md);"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            <p class="body-md">Pick your tone and undertone, then tap "Get My Outfit Palette" to see your results here.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--parchment" id="quiz">
+    <div class="wrap">
+      <div style="max-width:680px;margin:0 auto;">
+        <p class="label-uppercase mb-sm" style="color:var(--primary);">Not Sure About Your Undertone?</p>
+        <h2 class="display-sm mb-md">Take the 5-question quiz</h2>
+        <div id="undertone-quiz"></div>
+        <button class="btn btn-secondary mt-lg" onclick="calcQuiz()">See My Result</button>
+        <div id="quiz-result" class="card mt-lg hidden">
+          <h3 class="title-md mb-sm" id="quiz-result-title"></h3>
+          <p class="body-md" id="quiz-result-desc"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="wrap" style="text-align:center;">
+      <p class="label-uppercase" style="color:var(--primary);">Fitzpatrick Scale Reference</p>
+      <h2 class="display-md mt-sm mb-lg">The science behind the swatches</h2>
+      <div class="fitz-grid" id="fitz-grid" style="text-align:left;"></div>
+      <p class="body-light mt-lg" style="max-width:640px;margin:0 auto;">Overtone is the visible outer colour of your skin. Undertone is the hidden base beneath it. Fashion styling relies mainly on undertone, since it stays constant even as your overtone changes with sun exposure or season.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>Care Helper</h4>
+        <a href="home.html">Home</a>
+        <a href="dashboard.html">My Routine</a>
+        <a href="products.html">Product Library</a>
+        <a href="ingredients.html">Ingredient Science</a>
+      </div>
+      <div class="footer-col">
+        <h4>wondermayank</h4>
+        <a href="https://wondermayank.indevs.in">Portfolio</a>
+        <a href="https://wondermayank.github.io/">wondermayank.github.io</a>
+        <a href="https://wondermayank.github.io/contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Good To Know</h4>
+        <span class="fine-print" style="display:block;margin-bottom:8px;">Colour pairings are styling suggestions, not strict rules — wear what makes you feel good.</span>
+        <span class="fine-print" style="display:block;">All data stored locally in your browser.</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="fine-print">© 2026 Care Helper · by wondermayank. Icons by Lucide (ISC License).</p>
+    </div>
+  </div>
+</footer>
+
+<script src="db-colors.js"></script>
+<script src="icons.js"></script>
+<script src="store.js"></script>
+<script src="theme.js"></script>
+<script src="nav.js"></script>
+<script>
+/* ── STATE ── */
+let selectedToneId = null;
+let selectedUndertone = null;
+const quizAnswers = {};
+
+/* ── TONE SWATCHES ── */
+function renderToneGrid() {
+  const grid = document.getElementById("tone-grid");
+  grid.innerHTML = DB_SKIN_TONES_COLOR.map(t => `
+    <button type="button" class="tone-swatch" style="background:${t.hex};" data-id="${t.id}"
+      role="radio" aria-checked="false" aria-label="${t.label}, Fitzpatrick ${t.fitz}"
+      title="${t.label} · Fitzpatrick ${t.fitz}" onclick="selectTone('${t.id}')"></button>
+  `).join("");
+}
+function selectTone(id) {
+  selectedToneId = id;
+  document.querySelectorAll(".tone-swatch").forEach(s => {
+    const match = s.dataset.id === id;
+    s.classList.toggle("is-selected", match);
+    s.setAttribute("aria-checked", match ? "true" : "false");
+  });
+  const tone = DB_SKIN_TONES_COLOR.find(t => t.id === id);
+  document.getElementById("tone-selected-label").textContent = `${tone.label} · Fitzpatrick ${tone.fitz}`;
+}
+
+/* ── UNDERTONE BUTTONS ── */
+const UNDERTONES = [
+  { id: "warm", label: "Warm", color: "#E8A33D" },
+  { id: "cool", label: "Cool", color: "#6699FB" },
+  { id: "neutral", label: "Neutral", color: "#9E9E9E" },
+  { id: "olive", label: "Olive", color: "#7D8C4F" }
+];
+function renderUndertoneRow() {
+  const row = document.getElementById("undertone-row");
+  row.innerHTML = UNDERTONES.map(u => `
+    <button type="button" class="undertone-btn" data-undertone="${u.id}" aria-pressed="false" onclick="selectUndertone('${u.id}')">
+      <span class="dot" style="background:${u.color};"></span>${u.label}
+    </button>
+  `).join("");
+}
+function selectUndertone(id) {
+  selectedUndertone = id;
+  document.querySelectorAll(".undertone-btn").forEach(b => {
+    const match = b.dataset.undertone === id;
+    b.classList.toggle("is-selected", match);
+    b.setAttribute("aria-pressed", match ? "true" : "false");
+  });
+}
+
+/* ── PALETTE LOOKUP ── */
+function getSeasonForTone(tone, undertone) {
+  if (undertone === "warm" || undertone === "olive") return tone.season_warm;
+  if (undertone === "cool") return tone.season_cool;
+  return tone.season_neutral;
+}
+
+function findMyPalette() {
+  if (!selectedToneId) { alert("Please select your skin tone first."); return; }
+  if (!selectedUndertone) { alert("Please select your undertone — Warm, Cool, Neutral, or Olive."); return; }
+
+  const tone = DB_SKIN_TONES_COLOR.find(t => t.id === selectedToneId);
+  const season = getSeasonForTone(tone, selectedUndertone);
+  const palette = DB_PALETTES[season];
+  const panel = document.getElementById("result-panel");
+
+  panel.innerHTML = `
+    <div class="card mb-lg">
+      <div class="flex items-center justify-between gap-md" style="flex-wrap:wrap;">
+        <div class="flex items-center gap-sm">
+          <div style="width:44px;height:44px;border-radius:var(--r-full);background:${tone.hex};border:1px solid var(--hairline);flex-shrink:0;" aria-hidden="true"></div>
+          <div>
+            <p class="title-md">${escHtml(tone.label)} · Fitzpatrick ${escHtml(tone.fitz)}</p>
+            <p class="caption">Undertone: <strong>${selectedUndertone.charAt(0).toUpperCase() + selectedUndertone.slice(1)}</strong></p>
+          </div>
+        </div>
+        <span class="season-badge" style="background:${palette.badge_bg};color:${palette.badge_color};">${escHtml(season)}</span>
+      </div>
+
+      <p class="label-uppercase mt-lg mb-sm">Your best colours</p>
+      <div class="palette-strip">
+        ${palette.flattering.map(c => `<div class="palette-chip" style="background:${c};" title="${c}"><span>${c}</span></div>`).join("")}
+      </div>
+
+      <p class="label-uppercase mt-lg mb-sm">Colours to avoid near your face</p>
+      <div class="flex flex-col gap-xs">
+        ${palette.avoid.map((c, i) => `
+          <div class="flex items-center gap-xs">
+            <span style="width:14px;height:14px;border-radius:50%;background:${c};flex-shrink:0;display:inline-block;"></span>
+            <span class="caption">${escHtml(palette.avoid_names[i])}</span>
+          </div>`).join("")}
+      </div>
+    </div>
+
+    <div class="card mb-lg">
+      <p class="title-md mb-xs">Outfit combinations</p>
+      <p class="caption mb-md">Curated pairings that work with your ${escHtml(season)} palette</p>
+      <div class="outfit-grid">
+        ${palette.outfits.map(o => `
+          <div class="outfit-item">
+            <div class="outfit-dots">${o.colors.map(c => `<span class="outfit-dot" style="background:${c};"></span>`).join("")}</div>
+            <div>
+              <p class="body-sm" style="font-weight:600;">${escHtml(o.name)}</p>
+              <p class="caption">${escHtml(o.desc)}</p>
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="title-md mb-md">Styling tips for ${escHtml(season)}</p>
+      <div class="flex flex-col gap-sm">
+        ${palette.tips.map(tip => `
+          <div class="flex items-start gap-xs">
+            <span style="color:var(--success);flex-shrink:0;margin-top:2px;">${icon("check")}</span>
+            <span class="body-sm">${escHtml(tip)}</span>
+          </div>`).join("")}
+      </div>
+    </div>
+  `;
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ── UNDERTONE QUIZ ── */
+const QUIZ_QUESTIONS = [
+  { q: "1", text: "What colour are the veins on your inner wrist?", opts: [
+    { val: "olive", label: "Dark green or grey-green" },
+    { val: "warm", label: "Greenish" },
+    { val: "cool", label: "Bluish or purple" },
+    { val: "neutral", label: "Blue-green, hard to tell" }
+  ]},
+  { q: "2", text: "Which jewellery metal flatters you more?", opts: [
+    { val: "warm", label: "Gold" },
+    { val: "cool", label: "Silver or platinum" },
+    { val: "neutral", label: "Both look equally good" },
+    { val: "olive", label: "Neither feels quite right" }
+  ]},
+  { q: "3", text: "What happens to your skin in the sun?", opts: [
+    { val: "warm", label: "Turns golden or honeyed" },
+    { val: "cool", label: "Burns or turns pink first" },
+    { val: "neutral", label: "Tans moderately, not too pink" },
+    { val: "olive", label: "Tans but with a grey or olive cast" }
+  ]},
+  { q: "4", text: "Which white looks best on you?", opts: [
+    { val: "warm", label: "Cream or off-white" },
+    { val: "cool", label: "Bright or crisp white" },
+    { val: "neutral", label: "Both look fine on me" },
+    { val: "olive", label: "Neither feels great; ivory does" }
+  ]},
+  { q: "5", text: "Which colour group do you get complimented on most?", opts: [
+    { val: "warm", label: "Rust, peach, golden yellow, warm coral" },
+    { val: "cool", label: "Rose pink, lavender, icy blue, raspberry" },
+    { val: "neutral", label: "Navy, teal, soft red — most things work" },
+    { val: "olive", label: "Olive green, camel, warm khaki, sage" }
+  ]}
+];
+
+function renderQuiz() {
+  const wrap = document.getElementById("undertone-quiz");
+  wrap.innerHTML = QUIZ_QUESTIONS.map(q => `
+    <div class="card mb-md">
+      <p class="body-md mb-sm" style="font-weight:600;">${q.q}. ${escHtml(q.text)}</p>
+      <div class="quiz-opt-row">
+        ${q.opts.map(o => `<button type="button" class="quiz-opt" data-q="${q.q}" data-val="${o.val}" onclick="selectQuizOpt(this)">${escHtml(o.label)}</button>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function selectQuizOpt(btn) {
+  const q = btn.dataset.q;
+  quizAnswers[q] = btn.dataset.val;
+  document.querySelectorAll(`.quiz-opt[data-q="${q}"]`).forEach(b => b.classList.remove("is-selected"));
+  btn.classList.add("is-selected");
+  document.getElementById("quiz-result").classList.add("hidden");
+}
+
+const UNDERTONE_DESCRIPTIONS = {
+  warm: { title: "Your undertone: Warm", desc: "Your skin has golden, yellow, or peachy hues beneath the surface. You'll look most radiant in rust, amber, coral, camel, warm olive, and peach. Gold jewellery will flatter you more than silver. Select \"Warm\" above to see your full palette." },
+  cool: { title: "Your undertone: Cool", desc: "Your skin has pink, red, or bluish hues beneath the surface. You'll shine in raspberry, lavender, icy blue, rose, cobalt, and true emerald. Silver jewellery is your metal. Select \"Cool\" above to see your full palette." },
+  neutral: { title: "Your undertone: Neutral", desc: "You're beautifully balanced — neither warm nor cool dominates. You have the most flexibility of any undertone: most colour families work for you, and both gold and silver look good. Select \"Neutral\" above to see your full palette." },
+  olive: { title: "Your undertone: Olive", desc: "You have a greenish or grey-green cast beneath a warm or tan surface tone. Earthy, muted shades — sage, camel, warm khaki, dusty terracotta — are your signature. Select \"Olive\" above to see your full palette." }
+};
+
+function calcQuiz() {
+  const answered = Object.keys(quizAnswers).length;
+  if (answered < 5) { alert(`Please answer all 5 questions (you've answered ${answered} so far).`); return; }
+
+  const counts = { warm: 0, cool: 0, neutral: 0, olive: 0 };
+  Object.values(quizAnswers).forEach(v => counts[v]++);
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  const winner = sorted[0][0];
+  const tie = sorted[1][1] === sorted[0][1] && sorted[1][1] > 0;
+
+  let title = UNDERTONE_DESCRIPTIONS[winner].title;
+  let desc = UNDERTONE_DESCRIPTIONS[winner].desc;
+  if (tie) {
+    title += " (close result)";
+    desc = "Your answers are fairly split — you may sit between two undertones. " + desc;
+  }
+
+  document.getElementById("quiz-result-title").textContent = title;
+  document.getElementById("quiz-result-desc").textContent = desc;
+  const resultBox = document.getElementById("quiz-result");
+  resultBox.classList.remove("hidden");
+  resultBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+/* ── FITZPATRICK REFERENCE GRID ── */
+function renderFitzGrid() {
+  const groups = {};
+  DB_SKIN_TONES_COLOR.forEach(t => { if (!groups[t.fitz]) groups[t.fitz] = t; });
+  const grid = document.getElementById("fitz-grid");
+  grid.innerHTML = Object.values(groups).map(t => `
+    <div class="fitz-card">
+      <div class="fitz-swatch" style="background:${t.hex};"></div>
+      <p class="fitz-type">Type ${escHtml(t.fitz)}</p>
+      <p class="fitz-label">${escHtml(t.label)}</p>
+    </div>
+  `).join("");
+}
+
+/* ── UTIL ── */
+function escHtml(str) {
+  return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  renderToneGrid();
+  renderUndertoneRow();
+  renderQuiz();
+  renderFitzGrid();
+});
+</script>
+</body>
+</html>
