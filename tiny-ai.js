@@ -1,36 +1,28 @@
 /* ===========================================================
-   TINY SKINCARE AI — floating chat widget (Groq-only)
+   TINY SKINCARE AI — floating chat widget (Groq-only, via proxy)
    Visual pattern: launcher bubble (bottom-right) that opens a
    slide-up chat panel with a gradient header, name-aware greeting,
    quick-suggestion pills, bubble history with timestamps, and a
    "Clear chat" link — same shape as the Luna app's widget, themed
    in Thunder light-blue (#6699FB) instead of pink.
 
-   Groq-only: there is no local fallback. If no key is configured,
-   or a request fails, the widget shows a single maintenance notice
-   in the chat instead of a normal reply.
+   Groq-only: there is no local fallback. If the proxy isn't
+   configured, or a request fails, the widget shows a single
+   maintenance notice in the chat instead of a normal reply.
 
-   Key/model are injected at deploy time via meta tags (same pattern
-   as Luna): GitHub Actions sed-replaces __GROQ_API_KEY__ /
-   __GROQ_MODEL__ in index.html and dashboard.html before publish.
+   The Groq API key is never present in this file or in the page.
+   It lives server-side as a Vercel environment variable and is
+   used only inside /api/chat.js (a serverless function). This
+   script just calls that same-origin endpoint.
    =========================================================== */
 
-const TINY_AI_GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
+const TINY_AI_PROXY_ENDPOINT = "/api/chat";
 const TINY_AI_HISTORY_KEY = "tinyAiChatHistory";
 const TINY_AI_MAINTENANCE_MSG = "Tiny AI is currently under maintenance. Please check back soon!";
 
 let tinyAiHistory = [];
 let tinyAiOpen = false;
 let tinyAiBusy = false;
-
-function tinyAiGetGroqKey() {
-  const meta = document.querySelector('meta[name="groq-key"]');
-  return (meta && meta.content && meta.content !== "__GROQ_API_KEY__") ? meta.content : null;
-}
-function tinyAiGetGroqModel() {
-  const meta = document.querySelector('meta[name="groq-model"]');
-  return (meta && meta.content && meta.content !== "__GROQ_MODEL__") ? meta.content : "llama-3.3-70b-versatile";
-}
 
 function tinyAiGetName() {
   try {
@@ -104,6 +96,18 @@ function tinyAiInjectWidget() {
     if (e.key === "Enter") tinyAiSend();
   });
 
+  // close on Escape
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && tinyAiOpen) tinyAiClose();
+  });
+
+  // close when clicking outside the widget
+  document.addEventListener("click", (e) => {
+    if (!tinyAiOpen) return;
+    const widgetRoot = document.getElementById("tiny-ai-root");
+    if (widgetRoot && !widgetRoot.contains(e.target)) tinyAiClose();
+  });
+
   tinyAiLoadHistory();
   tinyAiRenderPills();
   tinyAiRenderHistory();
@@ -114,6 +118,7 @@ function tinyAiToggle() {
   const panel = document.getElementById("tiny-ai-panel");
   const launcher = document.getElementById("tiny-ai-launcher");
   panel.hidden = !tinyAiOpen;
+  panel.classList.toggle("tiny-ai-panel-open", tinyAiOpen);
   launcher.setAttribute("aria-expanded", String(tinyAiOpen));
   launcher.querySelector(".tiny-ai-launcher-icon-open").hidden = tinyAiOpen;
   launcher.querySelector(".tiny-ai-launcher-icon-close").hidden = !tinyAiOpen;
@@ -122,6 +127,11 @@ function tinyAiToggle() {
     body.scrollTop = body.scrollHeight;
     document.getElementById("tiny-ai-input").focus();
   }
+}
+
+function tinyAiClose() {
+  if (!tinyAiOpen) return;
+  tinyAiToggle();
 }
 
 /* ── HISTORY (session-only, sessionStorage) ── */
@@ -213,30 +223,23 @@ async function tinyAiSend() {
   const typingBubble = tinyAiAppendBubble("ai", "Typing…", Date.now());
   typingBubble.classList.add("tiny-ai-typing");
 
-  const apiKey = tinyAiGetGroqKey();
-  let reply = null;
+  const apiMessages = [
+    { role: "system", content: tinyAiBuildSystemPrompt() },
+    ...tinyAiHistory.slice(-8).map(m => ({ role: m.role === "ai" ? "assistant" : "user", content: m.text }))
+  ];
 
-  if (apiKey) {
-    try {
-      const res = await fetch(TINY_AI_GROQ_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
-        body: JSON.stringify({
-          model: tinyAiGetGroqModel(),
-          messages: [
-            { role: "system", content: tinyAiBuildSystemPrompt() },
-            ...tinyAiHistory.slice(-8).map(m => ({ role: m.role === "ai" ? "assistant" : "user", content: m.text }))
-          ],
-          temperature: 0.7,
-          max_tokens: 300
-        })
-      });
-      if (!res.ok) throw new Error(`Groq API error ${res.status}`);
-      const data = await res.json();
-      reply = (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || null;
-    } catch (e) {
-      reply = null;
-    }
+  let reply = null;
+  try {
+    const res = await fetch(TINY_AI_PROXY_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: apiMessages })
+    });
+    if (!res.ok) throw new Error(`Proxy error ${res.status}`);
+    const data = await res.json();
+    reply = data && data.reply ? data.reply : null;
+  } catch (e) {
+    reply = null;
   }
 
   const isMaintenance = !reply;
