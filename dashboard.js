@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
   renderBathSection(plan.bathPlan);
 
   // Show all sections now that they're populated
-  ["routine-section", "dodont-section", "hair-section", "makeup-section", "bath-section", "ritual-ai-section"].forEach(id => {
+  ["routine-section", "dodont-section", "hair-section", "makeup-section", "bath-section"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.remove("hidden");
   });
