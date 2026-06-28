@@ -520,10 +520,11 @@ strong { font-weight: 600; }
   height: 600px; max-height: calc(100vh - 140px);
   background: var(--surface-card); border-radius: var(--r-xl, 20px);
   box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.1);
-  display: flex; flex-direction: column; overflow: hidden;
+  display: none; flex-direction: column; overflow: hidden;
   border: 1px solid var(--hairline);
-  animation: tinyAiPopIn .18s ease;
 }
+.tiny-ai-panel[hidden] { display: none; }
+.tiny-ai-panel.tiny-ai-panel-open { display: flex; animation: tinyAiPopIn .18s ease; }
 @keyframes tinyAiPopIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
 .tiny-ai-topbar {

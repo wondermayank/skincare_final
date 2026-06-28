@@ -1,5 +1,11 @@
 name: Deploy Care Helper to GitHub Pages
 
+# NOTE: Tiny Skincare AI now runs via a Vercel serverless proxy
+# (api/chat.js) and requires no secret injection here. This
+# workflow just publishes the static site as-is. If you deploy
+# this project on Vercel instead, you can delete this file —
+# Vercel deploys automatically on push when the repo is connected.
+
 on:
   push:
     branches: [ main ]
@@ -14,17 +20,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Inject Groq credentials
-        env:
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
-        run: |
-          MODEL="${GROQ_MODEL:-llama-3.3-70b-versatile}"
-          for f in home.html index.html dashboard.html products.html ingredients.html colors.html; do
-            sed -i "s|__GROQ_API_KEY__|${GROQ_API_KEY}|g" "$f"
-            sed -i "s|__GROQ_MODEL__|${MODEL}|g" "$f"
-          done
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
