@@ -15,6 +15,10 @@
 <meta name="twitter:description" content="A searchable guide to the skincare actives that actually work, and who they're for.">
 <meta name="twitter:image" content="https://wondermayank.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="https://wondermayank.github.io/favicon.svg">
+
+<!-- Groq credentials, injected at deploy time by GitHub Actions (see .github/workflows/deploy.yml) -->
+<meta name="groq-key" content="__GROQ_API_KEY__">
+<meta name="groq-model" content="__GROQ_MODEL__">
 <link rel="stylesheet" href="style.css">
 
 <script type="application/ld+json">
@@ -223,5 +227,6 @@ document.addEventListener("DOMContentLoaded", function () {
   renderIngredients("");
 });
 </script>
+<script src="tiny-ai.js"></script>
 </body>
 </html>

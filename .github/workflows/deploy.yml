@@ -21,7 +21,7 @@ jobs:
           GROQ_MODEL: ${{ secrets.GROQ_MODEL }}
         run: |
           MODEL="${GROQ_MODEL:-llama-3.3-70b-versatile}"
-          for f in index.html dashboard.html; do
+          for f in home.html index.html dashboard.html products.html ingredients.html colors.html; do
             sed -i "s|__GROQ_API_KEY__|${GROQ_API_KEY}|g" "$f"
             sed -i "s|__GROQ_MODEL__|${MODEL}|g" "$f"
           done

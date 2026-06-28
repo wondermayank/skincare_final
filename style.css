@@ -494,45 +494,106 @@ strong { font-weight: 600; }
 .faq-a-inner { padding: 0 var(--sp-lg) var(--sp-lg); font-size: 14px; line-height: 1.6; color: var(--body); }
 
 /* =========================================================
-   RITUAL AI CHAT BOX
+   TINY SKINCARE AI — floating widget
    ========================================================= */
-.ai-chat-box {
-  border: 1px solid var(--hairline); border-radius: var(--r-lg);
-  background: var(--surface-card); margin-top: var(--sp-xl); overflow: hidden;
-  display: flex; flex-direction: column; max-width: 720px;
+#tiny-ai-root { position: fixed; z-index: 9999; inset: auto; }
+
+.tiny-ai-launcher {
+  position: fixed; right: 20px; bottom: 20px; z-index: 9999;
+  width: 56px; height: 56px; border-radius: var(--r-full); border: none;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-active) 100%);
+  color: white; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(102,153,251,0.45), 0 2px 8px rgba(0,0,0,0.12);
+  transition: transform .15s ease;
 }
-.ai-chat-header { display: flex; align-items: center; gap: var(--sp-sm); padding: var(--sp-md) var(--sp-lg); border-bottom: 1px solid var(--hairline); }
-.ai-avatar {
-  width: 36px; height: 36px; border-radius: var(--r-full); background: var(--primary);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+.tiny-ai-launcher:hover { transform: scale(1.06); }
+.tiny-ai-launcher:active { transform: scale(0.96); }
+.tiny-ai-launcher-badge {
+  position: absolute; top: -2px; right: -2px; width: 18px; height: 18px; border-radius: 50%;
+  background: white; color: var(--primary); font-size: 10px; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
 }
-.ai-avatar svg { width: 16px; height: 16px; }
-.ai-chat-name { font-size: 14px; font-weight: 700; color: var(--body-strong); }
-.ai-chat-status { font-size: 12px; color: var(--muted); }
-.ai-chat-body { display: flex; flex-direction: column; gap: var(--sp-md); padding: var(--sp-lg); max-height: 360px; overflow-y: auto; }
-.chat-msg { display: flex; gap: var(--sp-sm); align-items: flex-start; }
-.chat-msg.user { flex-direction: row-reverse; }
-.chat-bubble {
-  max-width: 78%; padding: 10px 14px; border-radius: var(--r-md);
-  font-size: 14px; line-height: 1.5; background: var(--surface-soft); color: var(--body);
+
+.tiny-ai-panel {
+  position: fixed; right: 20px; bottom: 88px; z-index: 9999;
+  width: 380px; max-width: calc(100vw - 32px);
+  height: 600px; max-height: calc(100vh - 140px);
+  background: var(--surface-card); border-radius: var(--r-xl, 20px);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.1);
+  display: flex; flex-direction: column; overflow: hidden;
+  border: 1px solid var(--hairline);
+  animation: tinyAiPopIn .18s ease;
 }
-.chat-msg.user .chat-bubble { background: var(--primary); color: var(--on-primary); }
-.chat-bubble.typing { color: var(--muted); font-style: italic; }
-.ai-chat-input { display: flex; gap: var(--sp-sm); padding: var(--sp-md) var(--sp-lg); border-top: 1px solid var(--hairline); }
-.ai-chat-input input {
-  flex: 1; height: 44px; padding: 0 var(--sp-md); border-radius: var(--r-pill);
-  border: 1px solid var(--hairline-strong); background: var(--canvas); color: var(--ink); font-size: 14px; font-family: inherit;
+@keyframes tinyAiPopIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.tiny-ai-topbar {
+  height: 6px; flex-shrink: 0;
+  background: linear-gradient(90deg, var(--primary) 0%, #89B4FF 50%, var(--primary) 100%);
 }
-.ai-chat-input input:focus { outline: none; border-color: var(--primary); }
-[data-theme="dark"] .ai-chat-input input { background: var(--surface-soft); }
-.ai-chat-input button {
-  height: 44px; padding: 0 var(--sp-lg); border-radius: var(--r-pill); border: none;
-  background: var(--primary); color: var(--on-primary); font-weight: 600; font-size: 14px;
-  display: flex; align-items: center; gap: 6px; cursor: pointer; flex-shrink: 0;
+
+.tiny-ai-body {
+  flex: 1; overflow-y: auto; padding: var(--sp-lg) var(--sp-md);
+  display: flex; flex-direction: column; gap: var(--sp-md);
+  background: var(--canvas);
 }
-.ai-chat-input button:hover { background: var(--primary-active); }
-.ai-chat-input button[disabled] { background: var(--primary-disabled); cursor: not-allowed; }
-.ai-disclaimer { font-size: 12px; color: var(--muted-soft); padding: 0 var(--sp-lg) var(--sp-md); }
+.tiny-ai-row { display: flex; flex-direction: column; max-width: 84%; }
+.tiny-ai-row.ai { align-self: flex-start; align-items: flex-start; }
+.tiny-ai-row.user { align-self: flex-end; align-items: flex-end; }
+.tiny-ai-bubble {
+  padding: 10px 14px; border-radius: var(--r-md); font-size: 14px; line-height: 1.5;
+  background: var(--surface-soft); color: var(--body); white-space: pre-wrap; word-break: break-word;
+}
+.tiny-ai-row.user .tiny-ai-bubble { background: var(--primary); color: var(--on-primary); }
+.tiny-ai-bubble.tiny-ai-typing { color: var(--muted); font-style: italic; }
+.tiny-ai-bubble.tiny-ai-maintenance { background: rgba(245,158,11,0.14); color: #b45309; }
+[data-theme="dark"] .tiny-ai-bubble.tiny-ai-maintenance { background: rgba(245,158,11,0.18); color: #fbbf24; }
+.tiny-ai-time { font-size: 10px; color: var(--muted-soft); margin-top: 3px; padding: 0 2px; }
+
+.tiny-ai-pills {
+  display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto;
+  padding: var(--sp-sm) var(--sp-md); border-top: 1px solid var(--hairline); flex-shrink: 0;
+  scrollbar-width: none;
+}
+.tiny-ai-pills::-webkit-scrollbar { display: none; }
+.tiny-ai-pill {
+  flex-shrink: 0; padding: 7px 14px; border-radius: var(--r-pill);
+  border: 1px solid var(--primary-tint-mid, var(--primary-tint-light)); background: var(--primary-tint-light);
+  color: var(--primary-active); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  font-family: inherit; transition: background .15s;
+}
+.tiny-ai-pill:hover { background: var(--primary-tint-mid, var(--primary-tint-light)); }
+[data-theme="dark"] .tiny-ai-pill { background: rgba(137,180,255,0.14); color: var(--primary); border-color: rgba(137,180,255,0.3); }
+
+.tiny-ai-inputbar { display: flex; gap: var(--sp-sm); padding: var(--sp-sm) var(--sp-md); flex-shrink: 0; }
+.tiny-ai-inputbar input {
+  flex: 1; height: 42px; padding: 0 var(--sp-md); border-radius: var(--r-pill);
+  border: 1.5px solid var(--hairline-strong); background: var(--canvas); color: var(--ink); font-size: 14px; font-family: inherit;
+}
+.tiny-ai-inputbar input:focus { outline: none; border-color: var(--primary); }
+[data-theme="dark"] .tiny-ai-inputbar input { background: var(--surface-soft); }
+.tiny-ai-send-btn {
+  width: 42px; height: 42px; border-radius: var(--r-full); border: none; flex-shrink: 0;
+  background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background .15s;
+}
+.tiny-ai-send-btn:hover { background: var(--primary-active); }
+.tiny-ai-send-btn[disabled] { background: var(--primary-disabled); cursor: not-allowed; }
+
+.tiny-ai-footerbar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-sm);
+  padding: 0 var(--sp-md) var(--sp-sm); flex-shrink: 0;
+}
+.tiny-ai-disclaimer { font-size: 11px; color: var(--muted-soft); }
+.tiny-ai-clear {
+  font-size: 12px; font-weight: 600; color: var(--muted); background: none; border: none;
+  cursor: pointer; font-family: inherit; padding: 2px 4px;
+}
+.tiny-ai-clear:hover { color: var(--primary); text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .tiny-ai-panel { right: 12px; left: 12px; width: auto; max-width: none; bottom: 80px; height: 70vh; max-height: 560px; }
+  .tiny-ai-launcher { right: 16px; bottom: 16px; }
+}
 
 /* =========================================================
    OUTFIT COLOUR FINDER (ToneWise bonus tool)
