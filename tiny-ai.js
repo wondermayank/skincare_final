@@ -19,10 +19,57 @@
 const TINY_AI_PROXY_ENDPOINT = "/api/chat";
 const TINY_AI_HISTORY_KEY = "tinyAiChatHistory";
 const TINY_AI_MAINTENANCE_MSG = "Tiny AI is currently under maintenance. Please check back soon!";
+const TINY_AI_DAILY_LIMIT_KEY = "tinyAiDailyUsage";
+const TINY_AI_DAILY_LIMIT = 10;
+const TINY_AI_LIMIT_MSG = "You've reached today's limit of 10 messages. Tiny AI will be ready again tomorrow!";
 
 let tinyAiHistory = [];
 let tinyAiOpen = false;
 let tinyAiBusy = false;
+
+function tinyAiTodayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+function tinyAiGetUsageToday() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(TINY_AI_DAILY_LIMIT_KEY) || "null");
+    if (raw && raw.day === tinyAiTodayKey()) return raw.count;
+    return 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+function tinyAiIncrementUsageToday() {
+  const count = tinyAiGetUsageToday() + 1;
+  try {
+    localStorage.setItem(TINY_AI_DAILY_LIMIT_KEY, JSON.stringify({ day: tinyAiTodayKey(), count }));
+  } catch (e) { /* storage unavailable — limit just won't persist across reloads this session */ }
+  return count;
+}
+
+function tinyAiRemainingToday() {
+  return Math.max(0, TINY_AI_DAILY_LIMIT - tinyAiGetUsageToday());
+}
+
+function tinyAiUpdateUsageIndicator() {
+  const el = document.getElementById("tiny-ai-usage");
+  const sendBtn = document.getElementById("tiny-ai-send");
+  if (!el) return;
+  const remaining = tinyAiRemainingToday();
+  if (remaining <= 0) {
+    el.textContent = "Daily limit reached — resets tomorrow.";
+    if (sendBtn) sendBtn.disabled = true;
+  } else if (remaining <= 3) {
+    el.textContent = `${remaining} message${remaining === 1 ? "" : "s"} left today.`;
+    if (sendBtn) sendBtn.disabled = false;
+  } else {
+    el.textContent = "General education, not medical advice.";
+    if (sendBtn) sendBtn.disabled = false;
+  }
+}
 
 function tinyAiGetName() {
   try {
@@ -31,11 +78,48 @@ function tinyAiGetName() {
   } catch (e) { return null; }
 }
 
-function tinyAiGetPhaseLabel() {
+function tinyAiLookupNames(db, ids) {
+  // safe lookup: db may be undefined on pages that don't load that DB file (e.g. colors.html),
+  // and ids may be missing/empty on an incomplete profile — degrade to [] rather than throwing
+  if (typeof db === "undefined" || !Array.isArray(db) || !Array.isArray(ids) || ids.length === 0) return [];
+  return ids
+    .map(id => {
+      const match = db.find(item => item.id === id);
+      return match ? match.name : null;
+    })
+    .filter(Boolean);
+}
+
+function tinyAiGetProfileContext() {
   try {
     const profile = typeof chStoreGetCurrentProfile === "function" ? chStoreGetCurrentProfile() : null;
-    return (profile && profile.skinType) ? `${profile.skinType.charAt(0).toUpperCase()}${profile.skinType.slice(1)} skin` : null;
-  } catch (e) { return null; }
+    if (!profile) return null;
+
+    const skinTypeLabel = profile.skinType
+      ? `${profile.skinType.charAt(0).toUpperCase()}${profile.skinType.slice(1)} skin`
+      : null;
+
+    const skinIssueNames = tinyAiLookupNames(typeof DB_SKIN_ISSUES !== "undefined" ? DB_SKIN_ISSUES : undefined, profile.skinIssues);
+    const hairMatch = (typeof DB_HAIR_TYPES !== "undefined" && Array.isArray(DB_HAIR_TYPES))
+      ? DB_HAIR_TYPES.find(h => h.id === profile.hairType) : null;
+    const hairLabel = hairMatch ? hairMatch.name : null;
+    const preferenceNames = tinyAiLookupNames(typeof DB_PREFERENCES !== "undefined" ? DB_PREFERENCES : undefined, profile.preferences);
+
+    return {
+      name: profile.name || null,
+      skinTypeLabel,
+      skinIssueNames,
+      hairLabel,
+      preferenceNames
+    };
+  } catch (e) {
+    return null;
+  }
+}
+
+function tinyAiGetPhaseLabel() {
+  const ctx = tinyAiGetProfileContext();
+  return (ctx && ctx.skinTypeLabel) ? ctx.skinTypeLabel : null;
 }
 
 function tinyAiGreeting() {
@@ -54,9 +138,20 @@ function tinyAiFormatTime(ts) {
 }
 
 function tinyAiBuildSystemPrompt() {
-  const phase = tinyAiGetPhaseLabel();
+  const ctx = tinyAiGetProfileContext();
+
+  let profileLine = "";
+  if (ctx) {
+    const parts = [];
+    if (ctx.skinTypeLabel) parts.push(ctx.skinTypeLabel.toLowerCase());
+    if (ctx.skinIssueNames.length) parts.push(`dealing with ${ctx.skinIssueNames.join(", ").toLowerCase()}`);
+    if (ctx.hairLabel) parts.push(`${ctx.hairLabel.toLowerCase()}`);
+    if (ctx.preferenceNames.length) parts.push(`prefers ${ctx.preferenceNames.join(", ").toLowerCase()}`);
+    if (parts.length) profileLine = ` The user has ${parts.join("; ")}.`;
+  }
+
   const name = tinyAiGetName();
-  return `You are Tiny Skincare AI, a friendly, honest skincare and haircare advisor with a background in dermatology science, built into the Care Helper app${name ? ` for a user named ${name}` : ""}. ${phase ? `The user has ${phase.toLowerCase()}.` : ""} Give concise, science-backed answers grounded in real ingredient science. Avoid hype and fads. If evidence for something is weak or mixed, say so plainly. You are not a substitute for a dermatologist — say so for anything that sounds like a medical condition. Max 3 sentences per answer.`;
+  return `You are Tiny Skincare AI, a friendly, honest skincare and haircare advisor with a background in dermatology science, built into the Care Helper app${name ? ` for a user named ${name}` : ""}.${profileLine} Give concise, science-backed answers grounded in real ingredient science, tailored to the user's profile above when relevant. Avoid hype and fads. If evidence for something is weak or mixed, say so plainly. You are not a substitute for a dermatologist — say so for anything that sounds like a medical condition. Max 3 sentences per answer.`;
 }
 
 /* ── WIDGET DOM ── */
@@ -77,7 +172,7 @@ function tinyAiInjectWidget() {
         </button>
       </div>
       <div class="tiny-ai-footerbar">
-        <span class="tiny-ai-disclaimer">General education, not medical advice.</span>
+        <span class="tiny-ai-disclaimer" id="tiny-ai-usage">General education, not medical advice.</span>
         <button class="tiny-ai-clear" id="tiny-ai-clear">Clear chat</button>
       </div>
     </div>
@@ -111,6 +206,7 @@ function tinyAiInjectWidget() {
   tinyAiLoadHistory();
   tinyAiRenderPills();
   tinyAiRenderHistory();
+  tinyAiUpdateUsageIndicator();
 }
 
 function tinyAiToggle() {
@@ -204,18 +300,69 @@ function tinyAiEsc(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+/* ── PROXY CALL WITH RETRY ──
+   Retries transient failures (network errors, 502/503 from our own
+   proxy — which usually mean a momentary Groq hiccup) with short
+   backoff. Does NOT retry 429 (rate limited) or 4xx client errors,
+   since retrying those just wastes attempts on a failure that won't
+   resolve itself. */
+const TINY_AI_RETRY_DELAYS_MS = [400, 900]; // up to 2 retries after the first attempt
+
+async function tinyAiCallProxy(apiMessages) {
+  const attempts = TINY_AI_RETRY_DELAYS_MS.length + 1;
+
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      const res = await fetch(TINY_AI_PROXY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: apiMessages })
+      });
+
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.reply) return data.reply;
+        return null; // 200 but malformed body — not worth retrying
+      }
+
+      if (res.status === 429 || (res.status >= 400 && res.status < 500)) {
+        return null; // client-side error or rate limited — retrying won't help
+      }
+      // else: 5xx-ish — fall through to retry
+    } catch (e) {
+      // network error — fall through to retry
+    }
+
+    if (attempt < TINY_AI_RETRY_DELAYS_MS.length) {
+      await new Promise(r => setTimeout(r, TINY_AI_RETRY_DELAYS_MS[attempt]));
+    }
+  }
+
+  return null;
+}
+
 /* ── SEND / GROQ CALL ── */
 async function tinyAiSend() {
   if (tinyAiBusy) return;
   const input = document.getElementById("tiny-ai-input");
   const msg = input.value.trim();
   if (!msg) return;
+
+  if (tinyAiRemainingToday() <= 0) {
+    input.value = "";
+    tinyAiAppendBubble("ai", TINY_AI_LIMIT_MSG, Date.now());
+    tinyAiUpdateUsageIndicator();
+    return;
+  }
+
   input.value = "";
 
   const now = Date.now();
   tinyAiHistory.push({ role: "user", text: msg, ts: now });
   tinyAiAppendBubble("user", msg, now);
   tinyAiSaveHistory();
+  tinyAiIncrementUsageToday();
+  tinyAiUpdateUsageIndicator();
 
   tinyAiBusy = true;
   const sendBtn = document.getElementById("tiny-ai-send");
@@ -230,14 +377,7 @@ async function tinyAiSend() {
 
   let reply = null;
   try {
-    const res = await fetch(TINY_AI_PROXY_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: apiMessages })
-    });
-    if (!res.ok) throw new Error(`Proxy error ${res.status}`);
-    const data = await res.json();
-    reply = data && data.reply ? data.reply : null;
+    reply = await tinyAiCallProxy(apiMessages);
   } catch (e) {
     reply = null;
   }
@@ -258,6 +398,7 @@ async function tinyAiSend() {
 
   tinyAiBusy = false;
   sendBtn.disabled = false;
+  tinyAiUpdateUsageIndicator();
   const body = document.getElementById("tiny-ai-body");
   body.scrollTop = body.scrollHeight;
 }

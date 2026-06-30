@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wondermayank.github.io/care/sitemap.xml

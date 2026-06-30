@@ -60,11 +60,20 @@ function qCanProceed(){
 function renderProgressDots(){
   const dots = document.getElementById("progress-dots");
   if(!dots) return;
+  dots.setAttribute("role", "progressbar");
+  dots.setAttribute("aria-valuemin", "1");
+  dots.setAttribute("aria-valuemax", String(QUIZ_STEPS.length));
+  dots.setAttribute("aria-valuenow", String(qState.step + 1));
+  dots.setAttribute("aria-label", `Step ${qState.step + 1} of ${QUIZ_STEPS.length}`);
   dots.innerHTML = QUIZ_STEPS.map((s,i) => `<span class="${i===qState.step?'is-active':''}"></span>`).join("");
 }
 
-function chipHtml(opt, selected, onclickJs){
-  return `<button type="button" class="chip${selected?' is-selected':''}" onclick="${onclickJs}">${opt.icon ? icon(opt.icon) : ""}${opt.name}</button>`;
+function chipHtml(opt, selected, onclickJs, mode) {
+  // mode: "single" -> role=radio within a radiogroup; "multi" -> a toggle button (aria-pressed)
+  const ariaAttr = mode === "multi"
+    ? `aria-pressed="${selected}"`
+    : `role="radio" aria-checked="${selected}"`;
+  return `<button type="button" class="chip${selected ? ' is-selected' : ''}" onclick="${onclickJs}" ${ariaAttr}>${opt.icon ? icon(opt.icon) : ""}${opt.name}</button>`;
 }
 
 function renderQuizStep(){
@@ -87,32 +96,32 @@ function renderQuizStep(){
     body = `
       <h2 class="display-sm mb-sm">${step.title}</h2>
       <p class="body-light mb-md">${step.subtitle}</p>
-      <div class="chip-group">
-        ${step.options.map(o => chipHtml(o, qIsSelected(step.key,o.id), `qToggleSingle('${step.key}','${o.id}')`)).join("")}
+      <div class="chip-group" role="radiogroup" aria-label="${step.title}">
+        ${step.options.map(o => chipHtml(o, qIsSelected(step.key,o.id), `qToggleSingle('${step.key}','${o.id}')`, "single")).join("")}
       </div>
     `;
   } else if(step.type === "multi"){
     body = `
       <h2 class="display-sm mb-sm">${step.title}</h2>
       <p class="body-light mb-md">${step.subtitle}</p>
-      <div class="chip-group">
-        ${step.options.map(o => chipHtml(o, qIsSelected(step.key,o.id), `qToggleMulti('${step.key}','${o.id}')`)).join("")}
+      <div class="chip-group" role="group" aria-label="${step.title}">
+        ${step.options.map(o => chipHtml(o, qIsSelected(step.key,o.id), `qToggleMulti('${step.key}','${o.id}')`, "multi")).join("")}
       </div>
     `;
   } else if(step.type === "grouped"){
     const groups = [
-      { key:"product-style", label:"Product Style" },
-      { key:"routine-style", label:"Routine Pace" },
-      { key:"makeup-style", label:"Makeup Style" }
+      { key:"product-style", label:"Product Style", mode:"multi" },
+      { key:"routine-style", label:"Routine Pace", mode:"multi" },
+      { key:"makeup-style", label:"Makeup Style", mode:"single" }
     ];
     body = `
       <h2 class="display-sm mb-sm">${step.title}</h2>
       <p class="body-light mb-md">${step.subtitle}</p>
       ${groups.map(g => `
-        <p class="label-uppercase mb-sm" style="margin-top:var(--sp-md);">${g.label}</p>
-        <div class="chip-group mb-md">
+        <p class="label-uppercase mb-sm" style="margin-top:var(--sp-md);" id="qgroup-${g.key}">${g.label}</p>
+        <div class="chip-group mb-md" role="${g.mode === 'single' ? 'radiogroup' : 'group'}" aria-labelledby="qgroup-${g.key}">
           ${DB_PREFERENCES.filter(p=>p.group===g.key).map(p =>
-            chipHtml({id:p.id,name:p.name}, qState.answers.preferences.includes(p.id), `qToggleGrouped('preferences','${p.id}','${g.key}')`)
+            chipHtml({id:p.id,name:p.name}, qState.answers.preferences.includes(p.id), `qToggleGrouped('preferences','${p.id}','${g.key}')`, g.mode)
           ).join("")}
         </div>
       `).join("")}
