@@ -29,3 +29,12 @@ function chStoreSetCurrent(name){
 function chStoreClearCurrent(){
   localStorage.removeItem(STORE_CURRENT_KEY);
 }
+function chStoreDeleteProfile(name){
+  const users = chStoreGetUsers();
+  const key = (name||"").toLowerCase();
+  delete users[key];
+  localStorage.setItem(STORE_USERS_KEY, JSON.stringify(users));
+  if (localStorage.getItem(STORE_CURRENT_KEY) === key) {
+    chStoreClearCurrent();
+  }
+}

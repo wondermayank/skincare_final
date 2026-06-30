@@ -15,6 +15,8 @@
 <meta name="twitter:description" content="Find your seasonal colour palette and get outfit pairings that flatter your natural colouring.">
 <meta name="twitter:image" content="https://wondermayank.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="https://wondermayank.github.io/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6699FB">
 
 <link rel="stylesheet" href="style.css">
 
@@ -50,6 +52,7 @@
   <div class="wrap flex items-center justify-between" style="width:100%;">
     <a href="home.html" class="brand"></a>
     <nav class="nav-links" id="nav-links"></nav>
+    <div class="flex items-center gap-sm" id="nav-actions"></div>
   </div>
 </header>
 
@@ -134,6 +137,7 @@
         <a href="dashboard.html">My Routine</a>
         <a href="products.html">Product Library</a>
         <a href="ingredients.html">Ingredient Science</a>
+        <a href="progress.html">Progress Log</a>
       </div>
       <div class="footer-col">
         <h4>wondermayank</h4>
@@ -158,6 +162,7 @@
 <script src="store.js"></script>
 <script src="theme.js"></script>
 <script src="nav.js"></script>
+<script src="onboarding.js"></script>
 <script>
 /* ── STATE ── */
 let selectedToneId = null;

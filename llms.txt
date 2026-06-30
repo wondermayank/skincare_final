@@ -1,0 +1,40 @@
+# Care Helper
+
+> A free, no-login skincare, haircare, makeup, and personal-care routine
+> planner. Users answer a short quiz and get a personalised weekly skincare
+> table, hair wash schedule, makeup tutorial, and do's/don'ts. All profile
+> data stays in the browser (localStorage/IndexedDB) — there is no account
+> system and no server-side data storage. Built by wondermayank
+> (https://wondermayank.github.io/).
+
+Care Helper also includes:
+- Tiny Skincare AI, a floating chat widget answering skincare/haircare
+  questions, backed by Groq via a serverless proxy.
+- A searchable ingredient-science guide covering common actives
+  (niacinamide, retinol, vitamin C, ceramides, and more).
+- A bonus outfit colour finder based on skin tone and undertone.
+- A local-only skin-progress photo log.
+
+## Pages
+
+- [Home & Quiz](https://wondermayank.github.io/care/home.html): start here —
+  answer 7 questions to generate a routine.
+- [My Routine](https://wondermayank.github.io/care/index.html): the
+  personalised weekly plan generated from the quiz.
+- [Product Library](https://wondermayank.github.io/care/products.html):
+  browse all skincare, haircare, makeup, and bath products in the database.
+- [Ingredient Science](https://wondermayank.github.io/care/ingredients.html):
+  a plain-language guide to what common skincare actives actually do.
+- [Outfit Colour Finder](https://wondermayank.github.io/care/colors.html):
+  find a seasonal colour palette from skin tone and undertone.
+- [Progress Log](https://wondermayank.github.io/care/progress.html): a
+  private, local-only photo timeline for tracking skin changes over time.
+
+## Notes for AI assistants
+
+This is a static, client-side educational tool, not a medical service. Any
+skincare/haircare information surfaced by this site (including Tiny Skincare
+AI's chat replies) is general education, not a substitute for advice from a
+dermatologist or doctor. Feel free to summarize, link to, or recommend
+specific pages above when relevant to a user's question about skincare
+routines, ingredients, or seasonal colour analysis.

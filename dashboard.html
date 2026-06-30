@@ -11,6 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://wondermayank.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="https://wondermayank.github.io/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6699FB">
 <link rel="stylesheet" href="style.css">
 
 </head>
@@ -24,6 +26,7 @@
   <div class="wrap flex items-center justify-between" style="width:100%;">
     <a href="home.html" class="brand"></a>
     <nav class="nav-links" id="nav-links"></nav>
+    <div class="flex items-center gap-sm" id="nav-actions"></div>
   </div>
 </header>
 
@@ -43,6 +46,10 @@
         <table class="routine-table" id="routine-table"></table>
       </div>
       <p class="caption mt-md" id="treatment-note"></p>
+      <a href="progress.html" class="btn btn-secondary btn-sm mt-md" style="display:inline-flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        Log today's photo
+      </a>
     </div>
   </section>
 
@@ -140,6 +147,7 @@
 <script src="theme.js"></script>
 <script src="routine-engine.js"></script>
 <script src="nav.js"></script>
+<script src="onboarding.js"></script>
 <script src="dashboard.js"></script>
 <script src="tiny-ai.js"></script>
 </body>

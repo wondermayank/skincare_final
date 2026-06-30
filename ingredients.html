@@ -15,6 +15,8 @@
 <meta name="twitter:description" content="A searchable guide to the skincare actives that actually work, and who they're for.">
 <meta name="twitter:image" content="https://wondermayank.github.io/og-image.png">
 <link rel="icon" type="image/svg+xml" href="https://wondermayank.github.io/favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6699FB">
 
 <link rel="stylesheet" href="style.css">
 
@@ -52,6 +54,7 @@
   <div class="wrap flex items-center justify-between" style="width:100%;">
     <a href="home.html" class="brand"></a>
     <nav class="nav-links" id="nav-links"></nav>
+    <div class="flex items-center gap-sm" id="nav-actions"></div>
   </div>
 </header>
 
@@ -83,46 +86,46 @@
       </div>
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-answer-1" id="faq-question-1">
             Should I moisturise if my skin is oily?
-            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Yes — always. Skipping moisturiser on oily skin can trigger more oil production to compensate. Choose a lightweight, oil-free gel moisturiser with niacinamide or hyaluronic acid rather than a heavy cream. Proper hydration actually helps regulate sebum over time.</div></div>
+          <div class="faq-a" id="faq-answer-1" role="region" aria-labelledby="faq-question-1" aria-hidden="true"><div class="faq-a-inner">Yes — always. Skipping moisturiser on oily skin can trigger more oil production to compensate. Choose a lightweight, oil-free gel moisturiser with niacinamide or hyaluronic acid rather than a heavy cream. Proper hydration actually helps regulate sebum over time.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-answer-2" id="faq-question-2">
             Can I use retinol and niacinamide together?
-            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Yes — they work well together. An older concern about niacinamide converting retinol into niacin (causing flushing) has been debunked at the concentrations found in skincare products. Niacinamide can even soothe the irritation that comes with starting retinol. Apply retinol first, let it absorb, then niacinamide.</div></div>
+          <div class="faq-a" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" aria-hidden="true"><div class="faq-a-inner">Yes — they work well together. An older concern about niacinamide converting retinol into niacin (causing flushing) has been debunked at the concentrations found in skincare products. Niacinamide can even soothe the irritation that comes with starting retinol. Apply retinol first, let it absorb, then niacinamide.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-answer-3" id="faq-question-3">
             Do I really need SPF every single day?
-            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Yes, even indoors. UVA rays that cause premature ageing and hyperpigmentation pass straight through glass windows. Consistent daily SPF is the single most impactful long-term step for your skin, more so than any serum. Use SPF 30+, broad-spectrum, as the final step of your morning routine.</div></div>
+          <div class="faq-a" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" aria-hidden="true"><div class="faq-a-inner">Yes, even indoors. UVA rays that cause premature ageing and hyperpigmentation pass straight through glass windows. Consistent daily SPF is the single most impactful long-term step for your skin, more so than any serum. Use SPF 30+, broad-spectrum, as the final step of your morning routine.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-answer-4" id="faq-question-4">
             What order should I apply my skincare?
-            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">The golden rule: thinnest to thickest texture. Morning: cleanser, toner or essence, serum, eye cream, moisturiser, SPF. Night: cleanser, exfoliant (2-3x weekly), treatment serum, moisturiser. Wait 30-60 seconds between steps. SPF always goes last in the morning, never under moisturiser.</div></div>
+          <div class="faq-a" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" aria-hidden="true"><div class="faq-a-inner">The golden rule: thinnest to thickest texture. Morning: cleanser, toner or essence, serum, eye cream, moisturiser, SPF. Night: cleanser, exfoliant (2-3x weekly), treatment serum, moisturiser. Wait 30-60 seconds between steps. SPF always goes last in the morning, never under moisturiser.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-answer-5" id="faq-question-5">
             How long until I see results from a new routine?
-            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">Patience is the most important skincare ingredient. Hydration improves within days. Barrier repair takes 2-4 weeks. Acne reduction with salicylic acid or niacinamide takes 4-8 weeks. Pigmentation fading and retinol benefits take 12+ weeks. Introduce one new product at a time and stay consistent for at least 28 days before judging results.</div></div>
+          <div class="faq-a" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" aria-hidden="true"><div class="faq-a-inner">Patience is the most important skincare ingredient. Hydration improves within days. Barrier repair takes 2-4 weeks. Acne reduction with salicylic acid or niacinamide takes 4-8 weeks. Pigmentation fading and retinol benefits take 12+ weeks. Introduce one new product at a time and stay consistent for at least 28 days before judging results.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
+          <button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false" aria-controls="faq-answer-6" id="faq-question-6">
             Is the 10-step Korean skincare routine necessary?
-            <svg class="icon" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
-          <div class="faq-a"><div class="faq-a-inner">No — more steps don't mean better results. The K-beauty philosophy is about layering light hydration, not using every step daily. A well-chosen 3-5 step routine beats an inconsistent 10-step one. The non-negotiables are cleanser, moisturiser, and SPF in the morning — everything else depends on your specific concerns.</div></div>
+          <div class="faq-a" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" aria-hidden="true"><div class="faq-a-inner">No — more steps don't mean better results. The K-beauty philosophy is about layering light hydration, not using every step daily. A well-chosen 3-5 step routine beats an inconsistent 10-step one. The non-negotiables are cleanser, moisturiser, and SPF in the morning — everything else depends on your specific concerns.</div></div>
         </div>
       </div>
     </div>
@@ -148,6 +151,7 @@
         <a href="products.html">Product Library</a>
         <a href="ingredients.html">Ingredient Science</a>
         <a href="colors.html">Outfit Colour Finder</a>
+        <a href="progress.html">Progress Log</a>
       </div>
       <div class="footer-col">
         <h4>wondermayank</h4>
@@ -172,6 +176,7 @@
 <script src="store.js"></script>
 <script src="theme.js"></script>
 <script src="nav.js"></script>
+<script src="onboarding.js"></script>
 <script>
 function escHtml(str) {
   return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -216,8 +221,19 @@ function filterIngredients() {
 function toggleFaq(btn) {
   const item = btn.closest(".faq-item");
   const isOpen = item.classList.contains("open");
-  document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
-  if (!isOpen) item.classList.add("open");
+  document.querySelectorAll(".faq-item").forEach(i => {
+    i.classList.remove("open");
+    const q = i.querySelector(".faq-q");
+    const a = i.querySelector(".faq-a");
+    if (q) q.setAttribute("aria-expanded", "false");
+    if (a) a.setAttribute("aria-hidden", "true");
+  });
+  if (!isOpen) {
+    item.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    const answer = item.querySelector(".faq-a");
+    if (answer) answer.setAttribute("aria-hidden", "false");
+  }
 }
 
 document.addEventListener("DOMContentLoaded", function () {

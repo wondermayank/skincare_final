@@ -34,3 +34,12 @@ document.addEventListener("DOMContentLoaded", function(){
   chHideLoadingScreen();
 });
 setTimeout(chHideLoadingScreen, 1500);
+
+/* Service worker registration — enables offline support + "Add to Home
+   Screen". Safe no-op on hosts without HTTPS/SW support (e.g. plain http
+   local file testing) since registration just fails silently there. */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){ /* offline support unavailable; app still works online */ });
+  });
+}
