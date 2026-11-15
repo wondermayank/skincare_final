@@ -114,36 +114,40 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const groqRes = await fetch(GROQ_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
-      },
-      body: JSON.stringify({
-        model: process.env.GROQ_MODEL || DEFAULT_MODEL,
-        messages: safeMessages,
-        temperature: 0.7,
-        reasoning_effort: "low",   // gpt-oss thinks first; keep it short so replies stay fast
-        include_reasoning: false,  // return only the final answer
-        max_completion_tokens: 900 // room for hidden reasoning + a ~300 token reply
-      })
-    });
-
-    if (!groqRes.ok) {
-      res.status(502).json({ error: `Groq API error ${groqRes.status}` });
-      return;
+    // Try the configured model first, then Groq-supported fallbacks, so a retired or
+    // mistyped model name never takes Tiny offline. A 400/404 means bad model or params, so move on.
+    const models = [process.env.GROQ_MODEL, DEFAULT_MODEL, "openai/gpt-oss-20b", "qwen/qwen3.6-27b"]
+      .filter((m, i, a) => m && a.indexOf(m) === i);
+    let lastStatus = 0;
+    for (const model of models) {
+      const isOss = model.startsWith("openai/gpt-oss");
+      const bodies = [{
+        model, messages: safeMessages, temperature: 0.7,
+        max_completion_tokens: isOss ? 900 : 400,
+        ...(isOss ? { reasoning_effort: "low", include_reasoning: false } : {})
+      }];
+      if (isOss) bodies.push({ model, messages: safeMessages, temperature: 0.7, max_completion_tokens: 900 });
+      for (const body of bodies) {
+        const groqRes = await fetch(GROQ_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+          body: JSON.stringify(body)
+        });
+        lastStatus = groqRes.status;
+        if (groqRes.ok) {
+          const data = await groqRes.json();
+          const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+          if (reply) { res.status(200).json({ reply: reply.trim() }); return; }
+          continue;
+        }
+        console.error("Groq error", groqRes.status, model, (await groqRes.text()).slice(0, 300));
+        if (groqRes.status === 401 || groqRes.status === 403 || groqRes.status === 429) {
+          res.status(502).json({ error: `Groq API error ${groqRes.status}` });
+          return;
+        }
+      }
     }
-
-    const data = await groqRes.json();
-    const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-
-    if (!reply) {
-      res.status(502).json({ error: "Empty response from Groq" });
-      return;
-    }
-
-    res.status(200).json({ reply });
+    res.status(502).json({ error: `Groq API error ${lastStatus || "no reply"}` });
   } catch (e) {
     res.status(502).json({ error: "Failed to reach Groq" });
   }

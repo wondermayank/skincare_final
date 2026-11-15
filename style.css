@@ -1025,3 +1025,4 @@ body{padding-bottom:0}
 .ls-bar i{display:block;height:100%;width:40%;border-radius:99px;background:var(--primary);animation:lsBar 1.4s ease-in-out infinite}
 @keyframes lsBar{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 @media(prefers-reduced-motion:reduce){.ls-drop svg,.ls-ring,.ls-bar i{animation:none}.ls-types span{animation:none}.ls-types span:first-child{opacity:1;transform:none}}
+.tiny-ai-live.is-resting{background:var(--yellow);color:var(--yellow-ink)}

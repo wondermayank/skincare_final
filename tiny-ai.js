@@ -387,7 +387,7 @@ async function tinyAiSend() {
 
   typingBubble.classList.remove("tiny-ai-typing");
   typingBubble.textContent = finalText;
-  if (isMaintenance) typingBubble.classList.add("tiny-ai-maintenance");
+  if (isMaintenance) { typingBubble.classList.add("tiny-ai-maintenance"); var _l=document.querySelector(".tiny-ai-live"); if(_l){ _l.classList.add("is-resting"); _l.lastChild.textContent="Tiny is resting"; } } else { var _l2=document.querySelector(".tiny-ai-live"); if(_l2){ _l2.classList.remove("is-resting"); _l2.lastChild.textContent="Tiny is live"; } }
 
   // only persist real AI replies to history, not maintenance notices,
   // so a later working request isn't confused by a broken-reply transcript
