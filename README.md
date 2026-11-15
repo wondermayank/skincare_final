@@ -135,7 +135,7 @@ to the repo. This is more secure than embedding a key in static HTML.
    no build command needed, it's a static site with one API route.
 2. In the Vercel project → **Settings → Environment Variables**, add:
    - `GROQ_API_KEY` — your Groq API key (required)
-   - `GROQ_MODEL` *(optional)* — defaults to `llama-3.3-70b-versatile`
+   - `GROQ_MODEL` *(optional)* — defaults to `openai/gpt-oss-120b`
 3. Deploy (or redeploy if you added the env vars after the first deploy —
    env var changes don't apply retroactively to already-built deployments).
 

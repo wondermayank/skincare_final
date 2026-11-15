@@ -1,0 +1,29 @@
+name: Deploy Care Helper to GitHub Pages
+
+# NOTE: Tiny Skincare AI now runs via a Vercel serverless proxy
+# (api/chat.js) and requires no secret injection here. This
+# workflow just publishes the static site as-is. If you deploy
+# this project on Vercel instead, you can delete this file —
+# Vercel deploys automatically on push when the repo is connected.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .
+          publish_branch: gh-pages

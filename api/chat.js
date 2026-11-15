@@ -5,7 +5,7 @@
 
    Env vars (Vercel → Project → Settings → Environment Variables):
      GROQ_API_KEY   (required)  your Groq API key
-     GROQ_MODEL     (optional)  defaults to llama-3.3-70b-versatile
+     GROQ_MODEL     (optional)  defaults to openai/gpt-oss-120b
 
    Rate limiting: the primary 10-messages/day limit is enforced
    client-side (tiny-ai.js, via localStorage) for a clean UX. This
@@ -18,7 +18,7 @@
    =========================================================== */
 
 const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
-const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+const DEFAULT_MODEL = "openai/gpt-oss-120b"; // llama-3.3-70b-versatile was shut down by Groq on 16 Aug 2026
 const MAX_MESSAGES = 10; // 1 system + up to 9 turns from the client
 
 const RATE_LIMIT_MAX = 10; // requests per window, per IP, per warm instance
@@ -124,7 +124,9 @@ module.exports = async function handler(req, res) {
         model: process.env.GROQ_MODEL || DEFAULT_MODEL,
         messages: safeMessages,
         temperature: 0.7,
-        max_tokens: 300
+        reasoning_effort: "low",   // gpt-oss thinks first; keep it short so replies stay fast
+        include_reasoning: false,  // return only the final answer
+        max_completion_tokens: 900 // room for hidden reasoning + a ~300 token reply
       })
     });
 

@@ -151,7 +151,7 @@ function tinyAiBuildSystemPrompt() {
   }
 
   const name = tinyAiGetName();
-  return `You are Tiny Skincare AI, a friendly, honest skincare and haircare advisor with a background in dermatology science, built into the Care Helper app${name ? ` for a user named ${name}` : ""}.${profileLine} Give concise, science-backed answers grounded in real ingredient science, tailored to the user's profile above when relevant. Avoid hype and fads. If evidence for something is weak or mixed, say so plainly. You are not a substitute for a dermatologist — say so for anything that sounds like a medical condition. Max 3 sentences per answer.`;
+  return `You are Tiny, the small and friendly skincare AI, a friendly, honest skincare and haircare advisor with a background in dermatology science, built into the Care Helper app${name ? ` for a user named ${name}` : ""}.${profileLine} Give concise, science-backed answers grounded in real ingredient science, tailored to the user's profile above when relevant. Avoid hype and fads. If evidence for something is weak or mixed, say so plainly. You are not a substitute for a dermatologist — say so for anything that sounds like a medical condition. Max 3 sentences per answer.`;
 }
 
 /* ── WIDGET DOM ── */
@@ -162,11 +162,11 @@ function tinyAiInjectWidget() {
   root.id = "tiny-ai-root";
   root.innerHTML = `
     <div id="tiny-ai-panel" class="tiny-ai-panel" hidden>
-      <div class="tiny-ai-topbar"></div>
+      <div class="tiny-ai-topbar"><div class="tiny-ai-head"><span class="tiny-ai-head-name">Tiny</span><span class="tiny-ai-live" role="status"><i class="tiny-ai-live-dot" aria-hidden="true"></i>Tiny is live</span></div></div>
       <div class="tiny-ai-body" id="tiny-ai-body"></div>
       <div class="tiny-ai-pills" id="tiny-ai-pills"></div>
       <div class="tiny-ai-inputbar">
-        <input type="text" id="tiny-ai-input" placeholder="Ask Tiny AI anything…" aria-label="Ask Tiny Skincare AI" autocomplete="off">
+        <input type="text" id="tiny-ai-input" placeholder="Ask Tiny anything…" aria-label="Ask Tiny" autocomplete="off">
         <button id="tiny-ai-send" class="tiny-ai-send-btn" aria-label="Send">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         </button>
@@ -176,10 +176,10 @@ function tinyAiInjectWidget() {
         <button class="tiny-ai-clear" id="tiny-ai-clear">Clear chat</button>
       </div>
     </div>
-    <button id="tiny-ai-launcher" class="tiny-ai-launcher" aria-label="Open Tiny Skincare AI" aria-expanded="false">
+    <button id="tiny-ai-launcher" class="tiny-ai-launcher" aria-label="Open Tiny, live skincare AI" aria-expanded="false">
       <svg class="tiny-ai-launcher-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <svg class="tiny-ai-launcher-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      <span class="tiny-ai-launcher-badge">✨</span>
+      <span class="tiny-ai-launcher-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg></span>
     </button>
   `;
   document.body.appendChild(root);

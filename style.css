@@ -983,3 +983,23 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 }
 body{padding-bottom:0}
 @media(max-width:1023px){body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
+
+/* Tiny AI launcher: only one icon at a time, sparkle badge, clay button */
+.tiny-ai-launcher{width:60px;height:60px;border:0;color:var(--on-primary);transition:transform .2s var(--ease-out),box-shadow .2s}
+.tiny-ai-launcher svg[hidden]{display:none}
+.tiny-ai-launcher svg{stroke:currentColor}
+.tiny-ai-launcher:hover{transform:translateY(-2px) scale(1.04);box-shadow:var(--e-lg)}
+.tiny-ai-launcher:active{transform:scale(.94)}
+.tiny-ai-launcher:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+.tiny-ai-launcher-badge{top:-4px;right:-4px;width:22px;height:22px;color:var(--yellow-ink);background:var(--yellow);box-shadow:var(--e-sm)}
+.tiny-ai-launcher-badge svg{stroke:none;fill:currentColor}
+
+/* Tiny chat header with live status */
+.tiny-ai-topbar{height:auto;display:block;padding:14px 18px;background:var(--surface);border-bottom:1px solid var(--hairline)}
+.tiny-ai-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tiny-ai-head-name{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.tiny-ai-live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:var(--radius-pill);background:var(--green);color:var(--green-ink);font-size:12.5px;font-weight:700}
+.tiny-ai-live-dot{position:relative;width:8px;height:8px;border-radius:50%;background:currentColor}
+.tiny-ai-live-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;opacity:.5;animation:tinyLive 1.8s ease-out infinite}
+@keyframes tinyLive{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tiny-ai-live-dot::after{animation:none}}
