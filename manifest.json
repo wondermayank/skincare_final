@@ -2,7 +2,7 @@
   "name": "Care Helper",
   "short_name": "Care Helper",
   "description": "Your personalised skincare, haircare, and makeup routine planner.",
-  "start_url": "/home.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",

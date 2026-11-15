@@ -2,8 +2,11 @@
 (function(){
   var loader=document.getElementById('loader');
   function hideLoader(){ if(loader) loader.classList.add('hide'); }
-  window.addEventListener('DOMContentLoaded',function(){ setTimeout(hideLoader,200); });
-  setTimeout(hideLoader,1500);
+  var skin=loader&&loader.classList.contains('loader-skin'),seen=false;
+  try{ seen=sessionStorage.getItem('chLoaded')==='1'; sessionStorage.setItem('chLoaded','1'); }catch(e){}
+  var minMs=(skin&&!seen)?2200:200;
+  window.addEventListener('DOMContentLoaded',function(){ setTimeout(hideLoader,minMs); });
+  setTimeout(hideLoader,minMs+1300);
 
   /* ---------- THEME ---------- */
   var themeBtn=document.getElementById('themeBtn');

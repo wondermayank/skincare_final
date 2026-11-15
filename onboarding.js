@@ -6,7 +6,7 @@
    decision, since the quiz entry point was hard to discover
    from pages other than Home.
 
-   Does not show on home.html itself (the quiz is already the
+   Does not show on index.html itself (the quiz is already the
    focal point there) or on progress.html's lightbox-heavy flow
    isn't affected either way — it's gated purely by page id below.
    =========================================================== */
@@ -74,7 +74,7 @@ function onboardInject() {
           </div>
         </div>
         <div class="onboard-actions">
-          <a href="home.html#quiz-section" class="btn btn-primary btn-block" id="onboard-start-btn">Start the Quiz</a>
+          <a href="index.html#quiz-section" class="btn btn-primary btn-block" id="onboard-start-btn">Start the Quiz</a>
           <button class="onboard-skip" id="onboard-skip-btn">Maybe later</button>
         </div>
       </div>

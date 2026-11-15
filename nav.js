@@ -102,7 +102,7 @@ function chBuildPop(){
   const add = document.getElementById("pmAdd");
   if (add) add.addEventListener("click", () => {
     if (typeof chStoreClearCurrent === "function") chStoreClearCurrent();
-    window.location.href = "home.html";
+    window.location.href = "index.html";
   });
   const th = document.getElementById("pmTheme");
   if (th) th.addEventListener("click", () => { chClosePop(); const t = document.getElementById("themeBtn"); if (t) t.click(); });
@@ -149,7 +149,7 @@ function chDeleteProfileFromNav(name){
   const wasCurrent = (typeof chStoreGetCurrentProfile === "function" && chStoreGetCurrentProfile())
     ? chStoreGetCurrentProfile().name.toLowerCase() === name.toLowerCase() : false;
   if (typeof chStoreDeleteProfile === "function") chStoreDeleteProfile(name);
-  if (wasCurrent) { window.location.href = "home.html"; }
+  if (wasCurrent) { window.location.href = "index.html"; }
   else { chRenderProfileButton(); chBuildPop(); const f = document.querySelector("#pmMenu [role=menuitem]"); if (f) f.focus(); }
 }
 

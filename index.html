@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>My Routine — Care Helper</title>
-<meta name="description" content="Your personalized weekly skincare routine, hair wash schedule, makeup tutorial, do/don't list, and AI ritual chat — generated from your quiz answers.">
-<meta property="og:title" content="My Routine — Care Helper">
-<meta property="og:description" content="Your personalised weekly skincare and hair routine, makeup tutorial, and an AI chat that knows your plan.">
-<meta property="og:url" content="https://selfcare.wondermayank.in/dashboard.html">
+<title>Care Helper — Your Personalised Beauty Routine</title>
+<meta name="description" content="Answer a short quiz and get your personalised weekly skincare routine, hair wash schedule, makeup tutorial, ingredient guide, and an AI ritual chat — all in your browser, no account needed.">
+<meta property="og:title" content="Care Helper — Your Personalised Beauty Routine">
+<meta property="og:description" content="A free, no-login skincare, haircare, and makeup planner with an AI ritual chat and ingredient science guide built in.">
+<meta property="og:url" content="https://selfcare.wondermayank.in/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://selfcare.wondermayank.in/og-image.png">
-<link rel="canonical" href="https://selfcare.wondermayank.in/dashboard.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Care Helper — Your Personalised Beauty Routine">
+<meta name="twitter:description" content="A free, no-login skincare, haircare, and makeup planner with an AI ritual chat built in.">
+<meta name="twitter:image" content="https://selfcare.wondermayank.in/og-image.png">
+<link rel="canonical" href="https://selfcare.wondermayank.in/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="wondermayank">
 <meta property="og:site_name" content="Care Helper">
 <meta property="og:locale" content="en_IN">
 <meta property="og:image:alt" content="Care Helper: your personalised skincare, haircare and makeup routine">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="My Routine — Care Helper">
-<meta name="twitter:description" content="Your personalized weekly skincare routine, hair wash schedule, makeup tutorial, do/don't list, and AI ritual chat — generated from your quiz answers.">
-<meta name="twitter:image" content="https://selfcare.wondermayank.in/og-image.png">
 <link rel="icon" type="image/svg+xml" href="https://selfcare.wondermayank.in/favicon.svg">
 <link rel="apple-touch-icon" href="https://selfcare.wondermayank.in/favicon.svg">
 <link rel="manifest" href="manifest.json">
@@ -36,19 +36,59 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 </script>
 <link rel="stylesheet" href="style.css">
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Care Helper",
+      "url": "https://selfcare.wondermayank.in/",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Any",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "A free skincare, haircare, makeup, and personal-care routine planner with an AI ritual chat and ingredient science guide."
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "My Routine", "url": "https://selfcare.wondermayank.in/dashboard.html" },
+        { "@type": "ListItem", "position": 2, "name": "Product Library", "url": "https://selfcare.wondermayank.in/products.html" },
+        { "@type": "ListItem", "position": 3, "name": "Ingredient Science", "url": "https://selfcare.wondermayank.in/ingredients.html" },
+        { "@type": "ListItem", "position": 4, "name": "Outfit Colour Finder", "url": "https://selfcare.wondermayank.in/colors.html" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
-<body data-page="dashboard">
-<div id="loader" aria-hidden="true"><div class="loader-main" style="--loader-brand:#70A1FC"><div class="loader-card"><span class="loader-mark">C</span><span class="loader-name">Care Helper<small>by wondermayank</small></span></div><div class="loader-bar"><i></i></div></div></div>
+<body data-page="home">
+<div id="loader" class="loader-skin" aria-hidden="true">
+  <div class="ls-card">
+    <div class="ls-drop" aria-hidden="true"><i class="ls-ring"></i><i class="ls-ring"></i><i class="ls-ring"></i><svg viewBox="0 0 64 80"><path d="M32 4C32 4 8 32 8 52a24 24 0 0 0 48 0C56 32 32 4 32 4z"/><ellipse cx="22" cy="50" rx="4" ry="9" transform="rotate(18 22 50)"/></svg></div>
+    <p class="ls-name">Care <span>Helper</span></p>
+    <p class="ls-by">by wondermayank</p>
+    <div class="ls-types" aria-hidden="true">
+      <span style="--i:0;--c:var(--blue);--k:var(--blue-ink)">Oily skin</span>
+      <span style="--i:1;--c:var(--yellow);--k:var(--yellow-ink)">Dry skin</span>
+      <span style="--i:2;--c:var(--purple);--k:var(--purple-ink)">Combination skin</span>
+      <span style="--i:3;--c:var(--green);--k:var(--green-ink)">Normal skin</span>
+      <span style="--i:4;--c:var(--pink);--k:var(--pink-ink)">Sensitive skin</span>
+    </div>
+    <p class="ls-line">Finding your skin type</p>
+    <div class="ls-bar"><i></i></div>
+  </div>
+</div>
 <span id="top"></span>
 <header class="nav">
 <div class="wrap">
-<a aria-label="Care Helper by wondermayank" class="brand" href="home.html">
+<a aria-label="Care Helper by wondermayank" class="brand" href="index.html">
 <span class="brand-mark"><img alt="Care Helper logo" height="32" src="favicon.svg" width="32"/></span>
 <span class="brand-text"><span class="brand-name">Care <span class="brand-accent">Helper</span></span><span class="brand-by">by wondermayank</span></span>
 </a>
 <div class="nav-right">
 <nav aria-label="Main navigation" class="nav-icons">
-<a aria-label="Home" class="nav-request nav-home" data-page="home" href="home.html" title="Home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
+<a aria-label="Home" class="nav-request nav-home" data-page="home" href="index.html" title="Home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></a>
 <a aria-label="My Routine" class="nav-request nav-routine" data-page="dashboard" href="dashboard.html" title="My Routine"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg></a>
 <a aria-label="Product Library" class="nav-request nav-products" data-page="products" href="products.html" title="Product Library"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M7 6h10l1 4v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V10z"/><path d="M9 14h6"/></svg></a>
 </nav>
@@ -68,7 +108,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
-<a class="mm mm-home" data-page="home" href="home.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a>
+<a class="mm mm-home" data-page="home" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Home</span></a>
 <a class="mm mm-routine" data-page="dashboard" href="dashboard.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg><span>My Routine</span></a>
 <a class="mm mm-products" data-page="products" href="products.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M7 6h10l1 4v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V10z"/><path d="M9 14h6"/></svg><span>Product Library</span></a>
 <a class="mm mm-ingredients" data-page="ingredients" href="ingredients.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span>Ingredient Science</span></a>
@@ -82,72 +122,97 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 
 
 
-<main id="dashboard-root">
+<main>
 
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="wrap">
+      <p class="label-uppercase" style="color:var(--primary-focus); margin-bottom:var(--sp-sm);">Free · No account · Stays in your browser</p>
+      <h1 class="hero-display" style="max-width:680px; margin-bottom:var(--sp-md);">
+        Your routine. Your rules. Every week.
+      </h1>
+      <p class="body-light" style="max-width:500px; margin-bottom:var(--sp-xl);">
+        Answer 7 quick questions and get a personalised skincare schedule, hair wash plan, makeup tutorial, and curated product picks — built for your skin, your hair, and your lifestyle.
+      </p>
+      <div class="flex gap-sm" style="flex-wrap:wrap;">
+        <a href="#quiz-section" class="btn btn-primary" onclick="document.getElementById('quiz-section').scrollIntoView({behavior:'smooth'}); return false;">
+          Build My Routine
+        </a>
+        <a href="products.html" class="btn btn-secondary">Browse Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Welcome back banner (shown by home.js if a profile exists) -->
+  <section class="section section--parchment">
+    <div class="wrap">
+      <div id="welcome-back" class="hidden"></div>
+
+      <!-- How it works -->
+      <h2 class="display-md mb-lg text-center" style="text-align:center;">How it works</h2>
+      <div class="grid grid-3" style="gap:var(--sp-xl);">
+        <div class="how-step">
+          <div class="how-icon" id="how-icon-1"></div>
+          <div>
+            <h3 class="title-md mb-sm">Tell us about yourself</h3>
+            <p class="body-sm" style="color:var(--muted);">Skin type, hair type, concerns, and preferences. Takes under 2 minutes.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-icon" id="how-icon-2"></div>
+          <div>
+            <h3 class="title-md mb-sm">We build your plan</h3>
+            <p class="body-sm" style="color:var(--muted);">Our engine matches products and routines to your exact profile — no guesswork.</p>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-icon" id="how-icon-3"></div>
+          <div>
+            <h3 class="title-md mb-sm">Follow your weekly schedule</h3>
+            <p class="body-sm" style="color:var(--muted);">A full 7-day routine table, hair wash days, makeup steps, and do/don't tips — all in one place.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats row -->
   <section class="section section--light">
     <div class="wrap">
-      <div id="profile-summary"></div>
+      <h2 class="display-md mb-lg" style="text-align:center;">What's inside your plan</h2>
+      <div class="grid grid-4" id="stats-grid"></div>
     </div>
   </section>
 
-  <section class="section section--parchment hidden" id="routine-section">
+  <!-- Bonus tools promo -->
+  <section class="section section--parchment">
     <div class="wrap">
-      <p class="label-uppercase" style="color:var(--primary);">Skin Care</p>
-      <h2 class="display-md mt-md mb-lg">Your weekly skincare routine</h2>
-      <div class="card" style="overflow-x:auto; padding:0;">
-        <table class="routine-table" id="routine-table"></table>
-      </div>
-      <p class="caption mt-md" id="treatment-note"></p>
-      <a href="progress.html" class="btn btn-secondary btn-sm mt-md" style="display:inline-flex;align-items:center;gap:8px;">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        Log today's photo
-      </a>
-    </div>
-  </section>
-
-  <section class="section section--light hidden" id="dodont-section">
-    <div class="wrap">
-      <h2 class="display-md mb-lg">Do's and don'ts for you</h2>
-      <div class="grid grid-2">
-        <div>
-          <h3 class="title-md mb-md flex items-center gap-xs" style="color:var(--success);">Do</h3>
-          <div id="do-list"></div>
-        </div>
-        <div>
-          <h3 class="title-md mb-md flex items-center gap-xs" style="color:var(--error);">Don't</h3>
-          <div id="dont-list"></div>
-        </div>
+      <h2 class="display-md mb-lg" style="text-align:center;">More than just a routine</h2>
+      <div class="grid grid-2" style="gap:var(--sp-lg);">
+        <a href="ingredients.html" class="card card-product" style="text-decoration:none;display:block;">
+          <div class="how-icon mb-md">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3 class="title-md mb-sm">Ingredient Science</h3>
+          <p class="body-sm" style="color:var(--muted);">Search the actives behind every product — niacinamide, retinol, ceramides, and more — in plain language.</p>
+        </a>
+        <a href="colors.html" class="card card-product" style="text-decoration:none;display:block;">
+          <div class="how-icon mb-md">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </div>
+          <h3 class="title-md mb-sm">Outfit Colour Finder</h3>
+          <p class="body-sm" style="color:var(--muted);">Find your seasonal colour palette from your skin tone and undertone, with outfit pairings and styling tips.</p>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section section--dark hidden" id="hair-section">
+  <!-- Quiz -->
+  <section class="quiz-section" id="quiz-section">
     <div class="wrap">
-      <p class="label-uppercase" style="color:var(--primary);">Hair Care</p>
-      <h2 class="display-md mt-md mb-lg">Your hair wash schedule</h2>
-      <div id="hair-content"></div>
-    </div>
-  </section>
-
-  <section class="section section--parchment hidden" id="makeup-section">
-    <div class="wrap">
-      <p class="label-uppercase" style="color:var(--primary);">Makeup</p>
-      <div id="makeup-content"></div>
-    </div>
-  </section>
-
-  <section class="section section--light hidden" id="bath-section">
-    <div class="wrap">
-      <h2 class="display-md mb-lg">Bath & personal care picks</h2>
-      <div class="grid grid-2">
-        <div>
-          <h3 class="title-md mb-md">Bath & body</h3>
-          <div class="grid grid-2" id="bath-grid"></div>
-        </div>
-        <div>
-          <h3 class="title-md mb-md">Personal care</h3>
-          <div class="grid grid-2" id="personal-care-grid"></div>
-        </div>
+      <div class="quiz-card-wrap">
+        <div class="progress-dots" id="progress-dots"></div>
+        <div class="card" id="quiz-card" style="padding:var(--sp-xl);"></div>
       </div>
     </div>
   </section>
@@ -170,7 +235,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 <div class="wmf-wrap">
 <div class="wmf-grid">
 <div class="wmf-brand-col">
-<a aria-label="Care Helper by wondermayank" class="wmf-brand" href="home.html">
+<a aria-label="Care Helper by wondermayank" class="wmf-brand" href="index.html">
 <span class="wmf-mark"><img alt="Care Helper logo" decoding="async" height="36" loading="lazy" src="favicon.svg" width="36"></span>
 <span class="wmf-brand-text">
 <span class="wmf-brand-name">Care <span class="wmf-accent">Helper</span></span>
@@ -254,7 +319,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 <nav class="dock" aria-label="Quick pages">
   <div class="dock-bar">
     <span class="dock-indicator" aria-hidden="true"></span>
-    <button class="dock-btn" type="button" data-tab="home" data-page="home" data-href="home.html" data-label="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
+    <button class="dock-btn" type="button" data-tab="home" data-page="home" data-href="index.html" data-label="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
     <button class="dock-btn" type="button" data-tab="dashboard" data-page="dashboard" data-href="dashboard.html" data-label="My Routine" aria-label="My Routine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="4"/><path d="M3 10h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg></button>
     <button class="dock-btn" type="button" data-tab="products" data-page="products" data-href="products.html" data-label="Product Library" aria-label="Product Library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v3H9z"/><path d="M7 6h10l1 4v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V10z"/><path d="M9 14h6"/></svg></button>
     <button class="dock-btn" type="button" data-tab="ingredients" data-page="ingredients" data-href="ingredients.html" data-label="Ingredient Science" aria-label="Ingredient Science"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></button>
@@ -278,10 +343,10 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 <script src="icons.js"></script>
 <script src="store.js"></script>
 <script src="theme.js"></script>
-<script src="routine-engine.js"></script>
 <script src="nav.js"></script>
 <script src="onboarding.js"></script>
-<script src="dashboard.js"></script>
+<script src="home.js"></script>
+<script src="quiz.js"></script>
 <script src="tiny-ai.js"></script>
 <script src="kit.js"></script>
 </body>

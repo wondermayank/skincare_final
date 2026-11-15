@@ -1003,3 +1003,25 @@ body{padding-bottom:0}
 .tiny-ai-live-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;opacity:.5;animation:tinyLive 1.8s ease-out infinite}
 @keyframes tinyLive{0%{transform:scale(.6);opacity:.6}100%{transform:scale(1.5);opacity:0}}
 @media(prefers-reduced-motion:reduce){.tiny-ai-live-dot::after{animation:none}}
+
+/* Home page loader: a skin type drop that cycles through every skin type */
+.loader-skin{display:grid;place-items:center;background:var(--canvas)}
+.ls-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px}
+.ls-drop{position:relative;width:96px;height:120px;display:grid;place-items:center;margin-bottom:26px}
+.ls-drop svg{width:64px;height:80px;fill:var(--primary);filter:drop-shadow(6px 8px 10px var(--clay-dark)) drop-shadow(-4px -4px 8px var(--clay-light));animation:lsBob 2.4s ease-in-out infinite}
+.ls-drop svg ellipse{fill:var(--clay-light);opacity:.85}
+.ls-ring{position:absolute;left:50%;bottom:6px;width:70px;height:22px;margin-left:-35px;border:2px solid var(--primary);border-radius:50%;opacity:0;animation:lsRing 2.4s ease-out infinite}
+.ls-ring:nth-child(2){animation-delay:.5s}.ls-ring:nth-child(3){animation-delay:1s}
+@keyframes lsBob{0%,100%{transform:translateY(-6px)}50%{transform:translateY(4px)}}
+@keyframes lsRing{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.ls-name{margin:0;font-size:30px;font-weight:700;letter-spacing:-.5px;color:var(--ink)}
+.ls-name span{color:var(--primary)}
+.ls-by{margin:2px 0 22px;font-size:13px;color:var(--muted)}
+.ls-types{position:relative;height:40px;width:min(260px,80vw);margin-bottom:10px}
+.ls-types span{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-pill);background:var(--c);color:var(--k);font-size:15px;font-weight:700;box-shadow:var(--e-sm);opacity:0;transform:translateY(10px) scale(.96);animation:lsWord 7.5s infinite;animation-delay:calc(var(--i)*1.5s)}
+@keyframes lsWord{0%{opacity:0;transform:translateY(10px) scale(.96)}4%,16%{opacity:1;transform:none}20%,100%{opacity:0;transform:translateY(-10px) scale(.96)}}
+.ls-line{margin:0 0 18px;font-size:14px;color:var(--body-c)}
+.ls-bar{width:200px;height:8px;border-radius:99px;background:var(--canvas-deep);box-shadow:var(--e-pressed);overflow:hidden}
+.ls-bar i{display:block;height:100%;width:40%;border-radius:99px;background:var(--primary);animation:lsBar 1.4s ease-in-out infinite}
+@keyframes lsBar{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+@media(prefers-reduced-motion:reduce){.ls-drop svg,.ls-ring,.ls-bar i{animation:none}.ls-types span{animation:none}.ls-types span:first-child{opacity:1;transform:none}}

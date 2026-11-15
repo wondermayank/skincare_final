@@ -20,8 +20,8 @@ All data is stored under two `localStorage` keys: `careHelperUsers` (multi-profi
 
 | File | Role |
 |---|---|
-| `home.html` | Landing page + quiz |
-| `index.html` | Dashboard (personalised care plan output) |
+| `index.html` | Landing page + quiz |
+| `dashboard.html` | Dashboard (personalised care plan output) |
 | `products.html` | Full product library with category filter + search |
 | `style.css` | Global design system (Light blue + white, dark-mode ready) |
 | `icons.js` | Lucide-style inline SVG icon registry + `icon()` helper |

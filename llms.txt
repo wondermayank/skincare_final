@@ -17,9 +17,9 @@ Care Helper also includes:
 
 ## Pages
 
-- [Home & Quiz](https://selfcare.wondermayank.in/home.html): start here —
+- [Home & Quiz](https://selfcare.wondermayank.in/): start here —
   answer 7 questions to generate a routine.
-- [My Routine](https://selfcare.wondermayank.in/index.html): the
+- [My Routine](https://selfcare.wondermayank.in/dashboard.html): the
   personalised weekly plan generated from the quiz.
 - [Product Library](https://selfcare.wondermayank.in/products.html):
   browse all skincare, haircare, makeup, and bath products in the database.

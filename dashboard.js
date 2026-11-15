@@ -1,7 +1,7 @@
 /* ===========================================================
    DASHBOARD — renders the full personalized care plan.
    Reads the current profile from the store, runs the routine
-   engine, and populates every section of index.html.
+   engine, and populates every section of dashboard.html.
    =========================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (!profile) {
     // No profile saved — redirect to the home/quiz page
-    window.location.href = "home.html";
+    window.location.href = "index.html";
     return;
   }
 
@@ -55,7 +55,7 @@ function renderProfileSummary(profile) {
         </p>
       </div>
       <div class="flex gap-sm" style="flex-wrap:wrap; align-items:center;">
-        <a href="home.html?edit=true" class="btn btn-secondary btn-sm">${icon("edit")} Edit Answers</a>
+        <a href="index.html?edit=true" class="btn btn-secondary btn-sm">${icon("edit")} Edit Answers</a>
         <a href="products.html" class="btn btn-secondary btn-sm">${icon("grid")} Product Library</a>
       </div>
     </div>
