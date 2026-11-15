@@ -1,41 +1,17 @@
 /* ===========================================================
-   THEME + LOADING SCREEN — shared across all pages
+   THEME + SERVICE WORKER: shared across all pages.
+   The theme is set before first paint by the inline script in
+   <head> and toggled by kit.js (header button). It is only ever
+   'light' (blue) or 'dark' (purple), never the system setting.
+   The loader is hidden by kit.js.
    =========================================================== */
 (function(){
-  const saved = localStorage.getItem("theme");
-  if(saved === "dark"){ document.documentElement.setAttribute("data-theme","dark"); }
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
 })();
 
-function chToggleTheme(){
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  if(isDark){
-    document.documentElement.removeAttribute("data-theme");
-    localStorage.setItem("theme","light");
-  } else {
-    document.documentElement.setAttribute("data-theme","dark");
-    localStorage.setItem("theme","dark");
-  }
-  chRenderThemeIcon();
-}
-function chRenderThemeIcon(){
-  const btn = document.getElementById("theme-toggle-btn");
-  if(!btn) return;
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-  btn.innerHTML = isDark ? icon("sun") : icon("moon");
-  btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-}
-
-function chHideLoadingScreen(){
-  const el = document.getElementById("loading-screen");
-  if(el) el.classList.add("hide");
-}
-document.addEventListener("DOMContentLoaded", function(){
-  chRenderThemeIcon();
-  chHideLoadingScreen();
-});
-setTimeout(chHideLoadingScreen, 1500);
-
-/* Service worker registration — enables offline support + "Add to Home
+/* Service worker registration: enables offline support + "Add to Home
    Screen". Safe no-op on hosts without HTTPS/SW support (e.g. plain http
    local file testing) since registration just fails silently there. */
 if ("serviceWorker" in navigator) {

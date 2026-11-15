@@ -25,6 +25,7 @@ const PRECACHE_URLS = [
   "store.js",
   "theme.js",
   "nav.js",
+  "kit.js",
   "onboarding.js",
   "home.js",
   "quiz.js",
