@@ -2,18 +2,19 @@
   "name": "Care Helper",
   "short_name": "Care Helper",
   "description": "Your personalised skincare, haircare, and makeup routine planner.",
-  "start_url": "/care/home.html",
-  "scope": "/care/",
+  "start_url": "/home.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#6699FB",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "https://wondermayank.github.io/favicon.svg",
+      "src": "favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "id": "/"
 }

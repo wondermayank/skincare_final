@@ -5,7 +5,7 @@
 > table, hair wash schedule, makeup tutorial, and do's/don'ts. All profile
 > data stays in the browser (localStorage/IndexedDB) — there is no account
 > system and no server-side data storage. Built by wondermayank
-> (https://wondermayank.github.io/).
+> (https://wondermayank.in/).
 
 Care Helper also includes:
 - Tiny Skincare AI, a floating chat widget answering skincare/haircare
@@ -17,17 +17,17 @@ Care Helper also includes:
 
 ## Pages
 
-- [Home & Quiz](https://wondermayank.github.io/care/home.html): start here —
+- [Home & Quiz](https://selfcare.wondermayank.in/): start here —
   answer 7 questions to generate a routine.
-- [My Routine](https://wondermayank.github.io/care/index.html): the
+- [My Routine](https://selfcare.wondermayank.in/dashboard.html): the
   personalised weekly plan generated from the quiz.
-- [Product Library](https://wondermayank.github.io/care/products.html):
+- [Product Library](https://selfcare.wondermayank.in/products.html):
   browse all skincare, haircare, makeup, and bath products in the database.
-- [Ingredient Science](https://wondermayank.github.io/care/ingredients.html):
+- [Ingredient Science](https://selfcare.wondermayank.in/ingredients.html):
   a plain-language guide to what common skincare actives actually do.
-- [Outfit Colour Finder](https://wondermayank.github.io/care/colors.html):
+- [Outfit Colour Finder](https://selfcare.wondermayank.in/colors.html):
   find a seasonal colour palette from skin tone and undertone.
-- [Progress Log](https://wondermayank.github.io/care/progress.html): a
+- [Progress Log](https://selfcare.wondermayank.in/progress.html): a
   private, local-only photo timeline for tracking skin changes over time.
 
 ## Notes for AI assistants

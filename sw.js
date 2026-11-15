@@ -9,7 +9,7 @@
    returning visitors get the update instead of a stale cache.
    =========================================================== */
 
-const CACHE_VERSION = "care-helper-v2";
+const CACHE_VERSION = "care-helper-v3";
 
 const PRECACHE_URLS = [
   "home.html",

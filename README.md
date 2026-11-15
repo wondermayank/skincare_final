@@ -1,5 +1,7 @@
 # Care Helper
 
+**Live site:** https://selfcare.wondermayank.in/
+
 A free, no-login skincare, haircare, makeup, and personal-care planner — plus
 **Tiny Skincare AI** (a floating chat widget), a searchable ingredient-science
 guide, and a bonus outfit colour finder. Everything except the AI chat runs
@@ -21,23 +23,8 @@ This project merges three previously separate builds:
 
 | File               | Purpose                                              |
 |---------------------|-------------------------------------------------------|
-| `home.html`         | Landing page + 7-question quiz                       |
-| `dashboard.html` / `index.html` | Personalised weekly plan (identical content; `index.html` doubles as the GitHub Pages root) |
-| `products.html`     | Full product library with search/filter              |
-| `ingredients.html`  | Searchable ingredient-science guide + FAQ             |
-| `colors.html`       | Bonus: outfit colour finder + undertone quiz          |
-| `api/chat.js`       | Vercel serverless function — the only place the Groq key is ever read |
-
-Tiny Skincare AI (`tiny-ai.js` + matching CSS in `style.css`) is injected on
-**every page** as a floating launcher bubble in the bottom-right corner —
-click it to open the chat panel.
-
-## Pages
-
-| File               | Purpose                                              |
-|---------------------|-------------------------------------------------------|
-| `home.html`         | Landing page + 7-question quiz                       |
-| `dashboard.html` / `index.html` | Personalised weekly plan (identical content; `index.html` doubles as the GitHub Pages root) |
+| `home.html` / `index.html` | Landing page + 7-question quiz (`index.html` is the same page, so the root URL `/` shows it) |
+| `dashboard.html`    | Personalised weekly plan (set to `noindex`, since it is personal to each visitor) |
 | `products.html`     | Full product library with search/filter              |
 | `ingredients.html`  | Searchable ingredient-science guide + FAQ             |
 | `colors.html`       | Bonus: outfit colour finder + undertone quiz          |
@@ -106,9 +93,11 @@ Tiny AI is capped at **10 messages per day**, enforced in two layers:
 - `llms.txt` — a plain-text site summary for AI crawlers/agents, following
   the emerging [llms.txt](https://llmstxt.org) convention.
 - `og-image.png` — a generated 1200×630 social preview image matching the
-  brand. Lives at the repo root so `https://wondermayank.github.io/og-image.png`
-  resolves, matching what every page's `<meta property="og:image">` already
-  points to.
+  brand. Lives at the repo root so `https://selfcare.wondermayank.in/og-image.png`
+  resolves, matching what every page's `<meta property="og:image">` points to.
+- Every indexable page has a canonical URL on `https://selfcare.wondermayank.in`, plus Open Graph and
+  Twitter cards. `home.html` and `index.html` both canonicalise to `/`.
+  `dashboard.html` is `noindex` (personal content), and `404.html` is `noindex`.
 
 ## Offline support (PWA)
 
@@ -173,8 +162,7 @@ chat-free static mirror if you want one.
 ## Favicon
 
 `favicon.svg` lives at the repo root so it resolves at
-`https://wondermayank.github.io/favicon.svg` (shared across the wondermayank
-network of sites) — a light-blue droplet on the Thunder gradient, matching
+`https://selfcare.wondermayank.in/favicon.svg` — a light-blue droplet on the Thunder gradient, matching
 this app's `#6699FB` accent.
 
 ## Accessibility
