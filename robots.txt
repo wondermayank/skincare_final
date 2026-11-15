@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://wondermayank.github.io/care/sitemap.xml
+Sitemap: https://selfcare.wondermayank.in/sitemap.xml
