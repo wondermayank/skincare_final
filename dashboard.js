@@ -39,18 +39,19 @@ function renderProfileSummary(profile) {
   const issueNames = (profile.skinIssues || [])
     .map(id => DB_SKIN_ISSUES.find(s => s.id === id)?.name)
     .filter(Boolean);
+  const chip = (ic, txt, c) => `<span style="--c:var(--${c});--k:var(--${c}-ink)">${icon(ic)}${txt}</span>`;
 
   el.innerHTML = `
-    <div class="flex items-center gap-md" style="flex-wrap:wrap; justify-content:space-between;">
+    <div class="dash-hero">
       <div>
         <p class="label-uppercase" style="color:var(--primary);">Your Care Plan</p>
-        <h1 class="display-md mt-sm">Hi, ${profile.name} ${icon("sparkles")}</h1>
-        <p class="body-light mt-sm" style="max-width:520px;">
-          ${skinType ? `<strong>${skinType.name} skin</strong>` : ""}
-          ${issueNames.length ? " · " + issueNames.join(" · ") : ""}
-          ${hairType ? ` · <strong>${hairType.name}</strong>` : ""}
-        </p>
-        <p class="caption mt-sm" style="color:var(--muted);">
+        <h1 class="display-md mt-sm">Hi, ${chUI.esc(profile.name)}</h1>
+        <div class="dash-chips">
+          ${skinType ? chip(skinType.icon, skinType.name + " skin", "blue") : ""}
+          ${hairType ? chip(hairType.icon, hairType.name, "purple") : ""}
+          ${issueNames.map(n => `<span style="--c:var(--pink);--k:var(--pink-ink)">${chUI.esc(n)}</span>`).join("")}
+        </div>
+        <p class="caption mt-md">
           Last updated ${new Date(profile.updatedAt || Date.now()).toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" })}
         </p>
       </div>
@@ -80,23 +81,25 @@ function renderSkinCareRoutine(skinPlan) {
     </thead>
   `;
 
+  const todayName = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()];
   const rows = week.map(({ day, am, pm }) => {
     const stepHtml = steps => steps.map(s => `
       <span class="routine-step${s.isActive ? " is-active" : ""}">
-        ${icon(s.icon || "sparkle")} ${s.label}
+        <span class="rs-ico">${chCatIcon(s.cat, s.icon)}</span><span>${s.label}</span>
       </span>`).join("");
+    const isToday = day === todayName;
     return `
-      <tr>
-        <td class="routine-day">${day}</td>
-        <td class="routine-steps">${stepHtml(am)}</td>
-        <td class="routine-steps">${stepHtml(pm)}</td>
+      <tr${isToday ? ' class="is-today"' : ""}>
+        <td class="routine-day">${day}${isToday ? '<span class="today-pill">Today</span>' : ""}</td>
+        <td class="routine-steps" data-label="Morning">${stepHtml(am)}</td>
+        <td class="routine-steps" data-label="Evening">${stepHtml(pm)}</td>
       </tr>`;
   }).join("");
 
   table.innerHTML = `${headerRow}<tbody>${rows}</tbody>`;
 
   if (note && treatmentLabel) {
-    note.textContent = `★ Active treatment this week: ${treatmentLabel}. Never combine retinol and AHA/BHA on the same night.`;
+    note.textContent = `Active treatment this week: ${treatmentLabel}. Never combine retinol and AHA/BHA on the same night.`;
   }
 }
 
@@ -125,7 +128,7 @@ function renderHairSection(hairPlan) {
 
   const productCard = p => p ? `
     <div class="card flex gap-sm items-start" style="padding:var(--sp-sm) var(--sp-md);">
-      <span style="color:var(--primary); flex-shrink:0;">${icon(p.icon || "droplet")}</span>
+      <span style="color:var(--primary); flex-shrink:0;">${chCatIcon(p.category, p.icon || "droplet")}</span>
       <div>
         <p class="body-sm" style="font-weight:600;">${p.name}</p>
         <p class="caption">${p.desc || ""}</p>
@@ -176,7 +179,7 @@ function renderMakeupSection(makeupPlan) {
       <div style="flex:1;">
         <p class="body-sm" style="font-weight:600;">${step.title}</p>
         <p class="caption" style="color:var(--muted);">${step.detail}</p>
-        ${step.product ? `<p class="caption mt-xs" style="color:var(--primary);">${icon(step.product.icon || "sparkle")} <em>${step.product.name}</em></p>` : ""}
+        ${step.product ? `<p class="caption mt-xs" style="color:var(--primary);">${chCatIcon(step.product.category, step.product.icon || "sparkle")} <em>${step.product.name}</em></p>` : ""}
       </div>
     </div>`).join("");
 
@@ -197,7 +200,7 @@ function renderBathSection(bathPlan) {
 
   const productCard = p => `
     <div class="card flex gap-xs items-start" style="padding:var(--sp-sm);">
-      <span style="color:var(--primary); flex-shrink:0;">${icon(p.icon || "droplet")}</span>
+      <span style="color:var(--primary); flex-shrink:0;">${chCatIcon(p.category, p.icon || "droplet")}</span>
       <div>
         <p class="body-sm" style="font-weight:600;">${p.name}</p>
         <p class="caption">${p.desc || ""}</p>

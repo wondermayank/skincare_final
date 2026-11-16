@@ -127,7 +127,7 @@ function tinyAiGreeting() {
   const timeOfDay = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const name = tinyAiGetName();
   const phase = tinyAiGetPhaseLabel();
-  let msg = `${timeOfDay}${name ? ", " + name : ""}! ✨`;
+  let msg = `${timeOfDay}${name ? ", " + name : ""}!`;
   msg += phase ? ` You're set up with ${phase.toLowerCase()} today. What can I help with?` : ` What can I help with today?`;
   return msg;
 }
@@ -161,25 +161,26 @@ function tinyAiInjectWidget() {
   const root = document.createElement("div");
   root.id = "tiny-ai-root";
   root.innerHTML = `
-    <div id="tiny-ai-panel" class="tiny-ai-panel" hidden>
-      <div class="tiny-ai-topbar"><div class="tiny-ai-head"><span class="tiny-ai-head-name">Tiny</span><span class="tiny-ai-live" role="status"><i class="tiny-ai-live-dot" aria-hidden="true"></i>Tiny is live</span></div></div>
-      <div class="tiny-ai-body" id="tiny-ai-body"></div>
-      <div class="tiny-ai-pills" id="tiny-ai-pills"></div>
+    <div id="tiny-ai-panel" class="tiny-ai-panel" role="dialog" aria-label="Tiny, skincare AI chat" hidden>
+      <div class="tiny-ai-topbar"><div class="tiny-ai-head">
+        <span class="mo" aria-hidden="true"></span>
+        <div class="tiny-ai-title"><span class="tiny-ai-head-name">Tiny</span><span class="tiny-ai-live" role="status"><i class="tiny-ai-live-dot" aria-hidden="true"></i>Tiny is live</span></div>
+        <button type="button" class="tiny-ai-close" id="tiny-ai-close" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div></div>
+      <div class="tiny-ai-body" id="tiny-ai-body" aria-live="polite"></div>
       <div class="tiny-ai-inputbar">
-        <input type="text" id="tiny-ai-input" placeholder="Ask Tiny anything…" aria-label="Ask Tiny" autocomplete="off">
-        <button id="tiny-ai-send" class="tiny-ai-send-btn" aria-label="Send">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </button>
+        <input type="text" id="tiny-ai-input" placeholder="Ask Tiny anything..." aria-label="Ask Tiny" autocomplete="off" enterkeyhint="send">
+        <button type="button" id="tiny-ai-send" class="tiny-ai-send-btn" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></button>
       </div>
       <div class="tiny-ai-footerbar">
         <span class="tiny-ai-disclaimer" id="tiny-ai-usage">General education, not medical advice.</span>
-        <button class="tiny-ai-clear" id="tiny-ai-clear">Clear chat</button>
+        <button type="button" class="tiny-ai-clear" id="tiny-ai-clear">Clear chat</button>
       </div>
     </div>
-    <button id="tiny-ai-launcher" class="tiny-ai-launcher" aria-label="Open Tiny, live skincare AI" aria-expanded="false">
-      <svg class="tiny-ai-launcher-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <svg class="tiny-ai-launcher-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" hidden><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      <span class="tiny-ai-launcher-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg></span>
+    <button type="button" id="tiny-ai-launcher" class="tiny-ai-launcher" aria-label="Open Tiny, live skincare AI" aria-expanded="false">
+      <svg class="tiny-ai-launcher-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+      <svg class="tiny-ai-launcher-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" hidden><path d="M18 6 6 18M6 6l12 12"/></svg>
+      <span class="tiny-ai-launcher-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"/></svg></span>
     </button>
   `;
   document.body.appendChild(root);
@@ -187,6 +188,7 @@ function tinyAiInjectWidget() {
   document.getElementById("tiny-ai-launcher").addEventListener("click", tinyAiToggle);
   document.getElementById("tiny-ai-send").addEventListener("click", tinyAiSend);
   document.getElementById("tiny-ai-clear").addEventListener("click", tinyAiClearChat);
+  document.getElementById("tiny-ai-close").addEventListener("click", tinyAiClose);
   document.getElementById("tiny-ai-input").addEventListener("keydown", (e) => {
     if (e.key === "Enter") tinyAiSend();
   });
@@ -204,7 +206,6 @@ function tinyAiInjectWidget() {
   });
 
   tinyAiLoadHistory();
-  tinyAiRenderPills();
   tinyAiRenderHistory();
   tinyAiUpdateUsageIndicator();
 }
@@ -216,6 +217,7 @@ function tinyAiToggle() {
   panel.hidden = !tinyAiOpen;
   panel.classList.toggle("tiny-ai-panel-open", tinyAiOpen);
   launcher.setAttribute("aria-expanded", String(tinyAiOpen));
+  document.body.classList.toggle("tiny-open", tinyAiOpen);
   launcher.querySelector(".tiny-ai-launcher-icon-open").hidden = tinyAiOpen;
   launcher.querySelector(".tiny-ai-launcher-icon-close").hidden = !tinyAiOpen;
   if (tinyAiOpen) {
@@ -247,11 +249,10 @@ function tinyAiSaveHistory() {
 function tinyAiRenderHistory() {
   const body = document.getElementById("tiny-ai-body");
   body.innerHTML = "";
-
-  // greeting bubble always shown first
   tinyAiAppendBubble("ai", tinyAiGreeting(), Date.now(), false);
-
   tinyAiHistory.forEach(m => tinyAiAppendBubble(m.role, m.text, m.ts, false));
+  const last = tinyAiHistory[tinyAiHistory.length - 1];
+  tinyAiShowChips(last && last.role === "ai" ? tinyAiFollowUps(last.text) : TINY_AI_PILLS);
   body.scrollTop = body.scrollHeight;
 }
 
@@ -259,16 +260,27 @@ function tinyAiAppendBubble(role, text, ts, scroll) {
   const body = document.getElementById("tiny-ai-body");
   const row = document.createElement("div");
   row.className = `tiny-ai-row ${role}`;
+  if (role === "ai") { const av = document.createElement("span"); av.className = "mo"; av.setAttribute("aria-hidden", "true"); row.appendChild(av); }
+  const col = document.createElement("div");
+  col.className = "tiny-ai-col";
   const bubble = document.createElement("div");
   bubble.className = "tiny-ai-bubble";
   bubble.textContent = text;
   const time = document.createElement("div");
   time.className = "tiny-ai-time";
   time.textContent = tinyAiFormatTime(ts || Date.now());
-  row.appendChild(bubble);
-  row.appendChild(time);
+  col.appendChild(bubble);
+  col.appendChild(time);
+  row.appendChild(col);
   body.appendChild(row);
   if (scroll !== false) body.scrollTop = body.scrollHeight;
+  return bubble;
+}
+
+function tinyAiAppendTyping() {
+  const bubble = tinyAiAppendBubble("ai", "", Date.now());
+  bubble.innerHTML = '<span class="ty" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only">Tiny is typing</span>';
+  bubble.parentNode.querySelector(".tiny-ai-time").textContent = "Tiny is typing";
   return bubble;
 }
 
@@ -276,8 +288,10 @@ function tinyAiClearChat() {
   tinyAiHistory = [];
   tinyAiSaveHistory();
   tinyAiRenderHistory();
+  if (window.chUI) chUI.toast("Chat cleared", { type: "info", icon: "trash", ms: 1800 });
 }
 
+/* ── SUGGESTED QUESTIONS (tappable chips inside the chat) ── */
 /* ── QUICK PILLS ── */
 const TINY_AI_PILLS = [
   "What's my AM routine?",
@@ -285,16 +299,47 @@ const TINY_AI_PILLS = [
   "Can I mix retinol & vitamin C?",
   "What does niacinamide do?"
 ];
-function tinyAiRenderPills() {
-  const wrap = document.getElementById("tiny-ai-pills");
-  wrap.innerHTML = TINY_AI_PILLS.map(p => `<button type="button" class="tiny-ai-pill">${tinyAiEsc(p)}</button>`).join("");
-  wrap.querySelectorAll(".tiny-ai-pill").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.getElementById("tiny-ai-input").value = btn.textContent;
-      tinyAiSend();
-    });
-  });
+function tinyAiClearChips() {
+  document.querySelectorAll("#tiny-ai-body .tiny-ai-chips").forEach(n => n.remove());
 }
+function tinyAiShowChips(list) {
+  tinyAiClearChips();
+  const body = document.getElementById("tiny-ai-body");
+  if (!body || !list || !list.length) return;
+  const wrap = document.createElement("div");
+  wrap.className = "tiny-ai-chips";
+  wrap.setAttribute("role", "group");
+  wrap.setAttribute("aria-label", "Suggested questions");
+  list.forEach((q, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tiny-ai-chip"; b.style.setProperty("--i", i); b.textContent = q;
+    b.addEventListener("click", () => tinyAiAsk(q));
+    wrap.appendChild(b);
+  });
+  body.appendChild(wrap);
+  body.scrollTop = body.scrollHeight;
+}
+function tinyAiFollowUps(reply) {
+  const t = String(reply || "").toLowerCase();
+  if (/retinol|retinoid/.test(t)) return ["How often should I use retinol?", "What should I avoid with retinol?", "Do I need sunscreen with it?"];
+  if (/vitamin c|ascorbic/.test(t)) return ["Morning or night for vitamin C?", "Can I mix it with niacinamide?", "How do I store vitamin C?"];
+  if (/sunscreen|spf/.test(t)) return ["How much sunscreen is enough?", "Do I reapply over makeup?", "Best SPF for oily skin?"];
+  if (/hair|scalp|shampoo/.test(t)) return ["How often should I wash my hair?", "How do I fix a dry scalp?", "Is oiling my hair useful?"];
+  if (/acne|breakout|pimple/.test(t)) return ["What helps with breakouts?", "Is salicylic acid safe daily?", "Why do I break out before my period?"];
+  return TINY_AI_PILLS.slice(0, 3);
+}
+function tinyAiAsk(text) {
+  const input = document.getElementById("tiny-ai-input");
+  if (!input) return;
+  input.value = text;
+  tinyAiSend();
+}
+/* lets other pages (e.g. the product quick view) open Tiny with a question ready to send */
+window.tinyAiPrefill = function (text) {
+  if (!tinyAiOpen) tinyAiToggle();
+  const input = document.getElementById("tiny-ai-input");
+  if (input) { input.value = text; input.focus(); }
+};
 
 function tinyAiEsc(str) {
   return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -356,6 +401,7 @@ async function tinyAiSend() {
   }
 
   input.value = "";
+  tinyAiClearChips();
 
   const now = Date.now();
   tinyAiHistory.push({ role: "user", text: msg, ts: now });
@@ -367,8 +413,7 @@ async function tinyAiSend() {
   tinyAiBusy = true;
   const sendBtn = document.getElementById("tiny-ai-send");
   sendBtn.disabled = true;
-  const typingBubble = tinyAiAppendBubble("ai", "Typing…", Date.now());
-  typingBubble.classList.add("tiny-ai-typing");
+  const typingBubble = tinyAiAppendTyping();
 
   const apiMessages = [
     { role: "system", content: tinyAiBuildSystemPrompt() },
@@ -385,8 +430,8 @@ async function tinyAiSend() {
   const isMaintenance = !reply;
   const finalText = isMaintenance ? TINY_AI_MAINTENANCE_MSG : reply;
 
-  typingBubble.classList.remove("tiny-ai-typing");
   typingBubble.textContent = finalText;
+  const tEl = typingBubble.parentNode.querySelector(".tiny-ai-time"); if (tEl) tEl.textContent = tinyAiFormatTime(Date.now());
   if (isMaintenance) { typingBubble.classList.add("tiny-ai-maintenance"); var _l=document.querySelector(".tiny-ai-live"); if(_l){ _l.classList.add("is-resting"); _l.lastChild.textContent="Tiny is resting"; } } else { var _l2=document.querySelector(".tiny-ai-live"); if(_l2){ _l2.classList.remove("is-resting"); _l2.lastChild.textContent="Tiny is live"; } }
 
   // only persist real AI replies to history, not maintenance notices,
@@ -399,6 +444,7 @@ async function tinyAiSend() {
   tinyAiBusy = false;
   sendBtn.disabled = false;
   tinyAiUpdateUsageIndicator();
+  tinyAiShowChips(isMaintenance ? TINY_AI_PILLS.slice(0, 3) : tinyAiFollowUps(finalText));
   const body = document.getElementById("tiny-ai-body");
   body.scrollTop = body.scrollHeight;
 }

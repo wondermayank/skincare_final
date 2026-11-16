@@ -140,17 +140,45 @@ function chClosePop(focusBtn){
 }
 
 function chSwitchProfile(name){
+  const cur = (typeof chStoreGetCurrentProfile === "function") ? chStoreGetCurrentProfile() : null;
+  chClosePop();
+  const arrow = '<svg class="chp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const av = (n, cls) => '<span class="chp-av ' + cls + '" style="' + chAvStyle(n) + '">' + chEscNav(chProfileInitial(n)) + '</span>';
+  const proceed = function(){
+    if (typeof chStoreSetCurrent === "function") chStoreSetCurrent(name);
+    if (window.chUI) chUI.flash("Profile switched");
+    if (window.chUI) chUI.go("dashboard.html"); else window.location.href = "dashboard.html";
+  };
+  if (!window.chUI) { proceed(); return; }
+  /* save the choice now, so closing the popup never leaves the old profile half-active */
   if (typeof chStoreSetCurrent === "function") chStoreSetCurrent(name);
-  window.location.href = "dashboard.html"; // land on the dashboard for the newly active profile
+  chUI.flash("Profile switched");
+  chUI.popup({
+    tone: "primary",
+    avatars: (cur ? av(cur.name, "from") + arrow : "") + av(name, "to"),
+    title: "Switched to " + name,
+    text: "Loading " + name + "'s care plan.",
+    dismissible: false,
+    autoClose: 1400,
+    onAuto: function(){ chUI.go("dashboard.html"); },
+    actions: [{ label: "Open plan now", kind: "primary", close: false, onClick: function(){ chUI.go("dashboard.html"); } }]
+  });
 }
 
 function chDeleteProfileFromNav(name){
-  if (!confirm('Delete the profile "' + name + '"? This can\'t be undone.')) return;
-  const wasCurrent = (typeof chStoreGetCurrentProfile === "function" && chStoreGetCurrentProfile())
-    ? chStoreGetCurrentProfile().name.toLowerCase() === name.toLowerCase() : false;
-  if (typeof chStoreDeleteProfile === "function") chStoreDeleteProfile(name);
-  if (wasCurrent) { window.location.href = "index.html"; }
-  else { chRenderProfileButton(); chBuildPop(); const f = document.querySelector("#pmMenu [role=menuitem]"); if (f) f.focus(); }
+  const run = function(){
+    const wasCurrent = (typeof chStoreGetCurrentProfile === "function" && chStoreGetCurrentProfile())
+      ? chStoreGetCurrentProfile().name.toLowerCase() === name.toLowerCase() : false;
+    if (typeof chStoreDeleteProfile === "function") chStoreDeleteProfile(name);
+    if (wasCurrent) { if (window.chUI) chUI.flash("Profile deleted", "info"); window.location.href = "index.html"; return; }
+    chRenderProfileButton(); chBuildPop();
+    if (window.chUI) chUI.toast("Profile deleted", { type: "info", icon: "trash" });
+    const f = document.querySelector("#pmMenu [role=menuitem]"); if (f) f.focus();
+  };
+  if (!window.chUI) { if (confirm('Delete the profile "' + name + '"? This can\'t be undone.')) run(); return; }
+  chClosePop();
+  chUI.confirm({ title: "Delete " + name + "?", text: "This profile and its answers will be removed from this device. This can't be undone.", ok: "Delete profile" })
+    .then(function(ok){ if (ok) run(); });
 }
 
 document.addEventListener("DOMContentLoaded", function(){ chRenderNav(); });

@@ -57,23 +57,47 @@ function qCanProceed(){
   return true;
 }
 
+const QZ_TINTS = ["blue","purple","green","pink","orange","teal","cyan","yellow","lime"];
+const QZ_SKIN_TINT = { oily:"cyan", dry:"orange", combination:"purple", normal:"green", sensitive:"pink" };
+let qDir = "fwd";
+
+function qEsc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function qQuestionCount(){ return QUIZ_STEPS.length - 1; } /* last step is the review */
+
 function renderProgressDots(){
-  const dots = document.getElementById("progress-dots");
-  if(!dots) return;
-  dots.setAttribute("role", "progressbar");
-  dots.setAttribute("aria-valuemin", "1");
-  dots.setAttribute("aria-valuemax", String(QUIZ_STEPS.length));
-  dots.setAttribute("aria-valuenow", String(qState.step + 1));
-  dots.setAttribute("aria-label", `Step ${qState.step + 1} of ${QUIZ_STEPS.length}`);
-  dots.innerHTML = QUIZ_STEPS.map((s,i) => `<span class="${i===qState.step?'is-active':''}"></span>`).join("");
+  const el = document.getElementById("progress-dots");
+  if(!el) return;
+  const total = qQuestionCount();
+  const isReview = QUIZ_STEPS[qState.step].type === "review";
+  const n = isReview ? total : qState.step + 1;
+  el.setAttribute("role", "progressbar");
+  el.setAttribute("aria-valuemin", "1");
+  el.setAttribute("aria-valuemax", String(total));
+  el.setAttribute("aria-valuenow", String(n));
+  el.setAttribute("aria-label", isReview ? "Final step: review" : `Step ${n} of ${total}`);
+  el.innerHTML = `
+    <div class="qz-meta"><span>${isReview ? "Final step" : `Step <b>${n}</b> of ${total}`}</span><span>${isReview ? "Review" : Math.round(n / total * 100) + "%"}</span></div>
+    <div class="qz-bar" aria-hidden="true"><i style="--w:${n / total * 100}%"></i></div>`;
+}
+
+function qTile(opt, selected, onclickJs, mode, size, tint, desc){
+  const aria = mode === "multi" ? `aria-pressed="${selected}"` : `role="radio" aria-checked="${selected}"`;
+  return `<button type="button" class="qz-tile${size === "sm" ? " sm" : ""}" onclick="${onclickJs}" ${aria}>
+    <span class="qt-ico" style="--c:var(--${tint});--k:var(--${tint}-ink)">${icon(opt.icon || "sparkle")}</span>
+    <span><span class="qt-name">${qEsc(opt.name)}</span>${desc ? `<span class="qt-desc" style="display:-webkit-box;margin-top:4px">${qEsc(desc)}</span>` : ""}</span>
+    <span class="qt-check" aria-hidden="true">${icon("check")}</span>
+  </button>`;
 }
 
 function chipHtml(opt, selected, onclickJs, mode) {
-  // mode: "single" -> role=radio within a radiogroup; "multi" -> a toggle button (aria-pressed)
-  const ariaAttr = mode === "multi"
-    ? `aria-pressed="${selected}"`
-    : `role="radio" aria-checked="${selected}"`;
-  return `<button type="button" class="chip${selected ? ' is-selected' : ''}" onclick="${onclickJs}" ${ariaAttr}>${opt.icon ? icon(opt.icon) : ""}${opt.name}</button>`;
+  const ariaAttr = mode === "multi" ? `aria-pressed="${selected}"` : `role="radio" aria-checked="${selected}"`;
+  return `<button type="button" class="chip${selected ? ' is-selected' : ''}" onclick="${onclickJs}" ${ariaAttr}>${opt.name}</button>`;
+}
+
+function qDescFor(stepKey, o){
+  if(stepKey === "skinType"){ const s = DB_SKIN_TYPES.find(x => x.id === o.id); return s ? s.description : ""; }
+  if(stepKey === "hairType"){ const h = DB_HAIR_TYPES.find(x => x.id === o.id); return h ? `Wash about ${h.washPerWeek}x a week` : ""; }
+  return "";
 }
 
 function renderQuizStep(){
@@ -81,51 +105,40 @@ function renderQuizStep(){
   const step = QUIZ_STEPS[qState.step];
   const card = document.getElementById("quiz-card");
   let body = "";
+  const head = `<h2 class="display-sm mb-sm">${step.title}</h2>${step.subtitle ? `<p class="body-light mb-md">${step.subtitle}</p>` : ""}`;
 
   if(step.type === "name"){
-    body = `
-      <h2 class="display-sm mb-sm">${step.title}</h2>
-      <p class="body-light mb-md">${step.subtitle}</p>
+    body = `${head}
       <div class="field">
         <label for="quiz-name-input">Your name</label>
-        <input id="quiz-name-input" type="text" placeholder="e.g. Asha" value="${qState.answers.name.replace(/"/g,'&quot;')}" oninput="qState.answers.name=this.value" />
+        <input id="quiz-name-input" type="text" placeholder="e.g. Asha" autocomplete="given-name" value="${qEsc(qState.answers.name)}" />
       </div>
-      <p class="caption" id="name-hint"></p>
-    `;
-  } else if(step.type === "single"){
-    body = `
-      <h2 class="display-sm mb-sm">${step.title}</h2>
-      <p class="body-light mb-md">${step.subtitle}</p>
-      <div class="chip-group" role="radiogroup" aria-label="${step.title}">
-        ${step.options.map(o => chipHtml(o, qIsSelected(step.key,o.id), `qToggleSingle('${step.key}','${o.id}')`, "single")).join("")}
-      </div>
-    `;
-  } else if(step.type === "multi"){
-    body = `
-      <h2 class="display-sm mb-sm">${step.title}</h2>
-      <p class="body-light mb-md">${step.subtitle}</p>
-      <div class="chip-group" role="group" aria-label="${step.title}">
-        ${step.options.map(o => chipHtml(o, qIsSelected(step.key,o.id), `qToggleMulti('${step.key}','${o.id}')`, "multi")).join("")}
-      </div>
-    `;
+      <p class="caption" id="name-hint"></p>`;
+  } else if(step.type === "single" || step.type === "multi"){
+    const multi = step.type === "multi";
+    const compact = ["skinIssues","unsuitable","gender"].includes(step.key);
+    const tiles = step.options.map((o, i) => {
+      const tint = step.key === "skinType" ? (QZ_SKIN_TINT[o.id] || "blue")
+                 : step.key === "unsuitable" ? "red"
+                 : QZ_TINTS[i % QZ_TINTS.length];
+      const opt = step.key === "unsuitable" ? { ...o, icon: "ban" } : o;
+      const js = multi ? `qToggleMulti('${step.key}','${o.id}')` : `qToggleSingle('${step.key}','${o.id}')`;
+      return qTile(opt, qIsSelected(step.key, o.id), js, multi ? "multi" : "single", compact && step.key !== "gender" ? "sm" : "", tint, qDescFor(step.key, o));
+    }).join("");
+    body = `${head}<div class="qz-grid${step.key === "unsuitable" ? " dense" : ""}" role="${multi ? "group" : "radiogroup"}" aria-label="${qEsc(step.title)}">${tiles}</div>`;
   } else if(step.type === "grouped"){
     const groups = [
       { key:"product-style", label:"Product Style", mode:"multi" },
       { key:"routine-style", label:"Routine Pace", mode:"multi" },
       { key:"makeup-style", label:"Makeup Style", mode:"single" }
     ];
-    body = `
-      <h2 class="display-sm mb-sm">${step.title}</h2>
-      <p class="body-light mb-md">${step.subtitle}</p>
-      ${groups.map(g => `
-        <p class="label-uppercase mb-sm" style="margin-top:var(--sp-md);" id="qgroup-${g.key}">${g.label}</p>
-        <div class="chip-group mb-md" role="${g.mode === 'single' ? 'radiogroup' : 'group'}" aria-labelledby="qgroup-${g.key}">
-          ${DB_PREFERENCES.filter(p=>p.group===g.key).map(p =>
-            chipHtml({id:p.id,name:p.name}, qState.answers.preferences.includes(p.id), `qToggleGrouped('preferences','${p.id}','${g.key}')`, g.mode)
-          ).join("")}
-        </div>
-      `).join("")}
-    `;
+    body = `${head}${groups.map(g => `
+      <p class="label-uppercase mb-sm" style="margin-top:var(--sp-md);" id="qgroup-${g.key}">${g.label}</p>
+      <div class="chip-group mb-md" role="${g.mode === 'single' ? 'radiogroup' : 'group'}" aria-labelledby="qgroup-${g.key}">
+        ${DB_PREFERENCES.filter(p=>p.group===g.key).map(p =>
+          chipHtml({id:p.id,name:p.name}, qState.answers.preferences.includes(p.id), `qToggleGrouped('preferences','${p.id}','${g.key}')`, g.mode)
+        ).join("")}
+      </div>`).join("")}`;
   } else if(step.type === "review"){
     const a = qState.answers;
     const skin = DB_SKIN_TYPES.find(s=>s.id===a.skinType);
@@ -134,17 +147,17 @@ function renderQuizStep(){
     const avoid = a.unsuitable.map(id => DB_UNSUITABLE_ITEMS.find(u=>u.id===id)?.name).filter(Boolean);
     const prefs = a.preferences.map(id => DB_PREFERENCES.find(p=>p.id===id)?.name).filter(Boolean);
     const gender = GENDER_OPTIONS.find(g=>g.id===a.gender);
-    body = `
-      <h2 class="display-sm mb-sm">${step.title}</h2>
-      <p class="body-light mb-md">Here's what we'll build your plan from. You can change any of this later.</p>
-      <div class="card mb-sm"><strong>Name:</strong> ${a.name || "—"}</div>
-      <div class="card mb-sm"><strong>Gender:</strong> ${gender ? gender.name : "Not specified"}</div>
-      <div class="card mb-sm"><strong>Skin type:</strong> ${skin ? skin.name : "—"}</div>
-      <div class="card mb-sm"><strong>Skin concerns:</strong> ${issues.length ? issues.join(", ") : "None selected"}</div>
-      <div class="card mb-sm"><strong>Hair & scalp type:</strong> ${hair ? hair.name : "—"}</div>
-      <div class="card mb-sm"><strong>Avoiding:</strong> ${avoid.length ? avoid.join(", ") : "Nothing specified"}</div>
-      <div class="card mb-sm"><strong>Preferences:</strong> ${prefs.length ? prefs.join(", ") : "None selected"}</div>
-    `;
+    const row = (k, v, idx) => `<div class="qz-rv"><span class="k">${k}</span><span class="v">${qEsc(v)}</span><button type="button" onclick="qJump(${idx})" aria-label="Edit ${k}">${icon("edit")}</button></div>`;
+    body = `${head.replace(step.title, step.title)}<p class="body-light mb-md">Here's what we'll build your plan from. You can change any of this later.</p>
+      <div class="qz-review">
+        ${row("Name", a.name || "-", 0)}
+        ${row("Gender", gender ? gender.name : "Not specified", 1)}
+        ${row("Skin type", skin ? skin.name : "-", 2)}
+        ${row("Concerns", issues.length ? issues.join(", ") : "None selected", 3)}
+        ${row("Hair", hair ? hair.name : "-", 4)}
+        ${row("Avoiding", avoid.length ? avoid.join(", ") : "Nothing specified", 5)}
+        ${row("Likes", prefs.length ? prefs.join(", ") : "None selected", 6)}
+      </div>`;
   }
 
   const isFirst = qState.step === 0;
@@ -153,12 +166,11 @@ function renderQuizStep(){
   const nextAction = isReview ? "qSubmit()" : "qGoNext()";
   const disabled = (!isReview && !qCanProceed()) ? "disabled" : "";
 
-  card.innerHTML = body + `
-    <div class="flex justify-between mt-lg" style="gap:var(--sp-sm);">
-      <button class="btn btn-secondary" onclick="qGoBack()" ${isFirst ? "disabled" : ""}>Back</button>
-      <button class="btn btn-primary" onclick="${nextAction}" ${disabled}>${nextLabel}</button>
-    </div>
-  `;
+  card.innerHTML = `<div class="qz-step${qDir === "back" ? " back" : ""}">${body}
+    <div class="qz-nav">
+      <button type="button" class="btn btn-secondary" onclick="qGoBack()" ${isFirst ? "disabled" : ""}>Back</button>
+      <button type="button" class="btn btn-primary" onclick="${nextAction}" ${disabled}>${nextLabel}</button>
+    </div></div>`;
 
   if(step.type === "name"){
     const input = document.getElementById("quiz-name-input");
@@ -166,12 +178,15 @@ function renderQuizStep(){
       qState.answers.name = this.value;
       const hint = document.getElementById("name-hint");
       const existing = chStoreGetProfile(this.value);
-      hint.textContent = existing ? `A saved profile for "${existing.name}" was found — continuing will load and let you update those answers.` : "";
-      document.querySelector('#quiz-card .btn-primary').removeAttribute("disabled");
-      if(!this.value.trim()) document.querySelector('#quiz-card .btn-primary').setAttribute("disabled","disabled");
+      hint.textContent = existing ? `A saved profile for "${existing.name}" was found. Continuing will load and let you update those answers.` : "";
+      const nb = document.querySelector('#quiz-card .qz-nav .btn-primary');
+      if(this.value.trim()) nb.removeAttribute("disabled"); else nb.setAttribute("disabled","disabled");
     });
+    input.addEventListener("keydown", function(e){ if(e.key === "Enter" && qCanProceed()) qGoNext(); });
   }
 }
+
+function qJump(i){ qDir = "back"; qState.step = i; renderQuizStep(); }
 
 function qGoNext(){
   if(!qCanProceed()) return;
@@ -181,17 +196,21 @@ function qGoNext(){
       qState.answers = JSON.parse(JSON.stringify(existing));
     }
   }
+  qDir = "fwd";
   qState.step = Math.min(qState.step + 1, QUIZ_STEPS.length - 1);
   renderQuizStep();
   document.getElementById("quiz-section").scrollIntoView({behavior:"smooth", block:"start"});
 }
 function qGoBack(){
+  qDir = "back";
   qState.step = Math.max(qState.step - 1, 0);
   renderQuizStep();
 }
 function qSubmit(){
+  const name = qState.answers.name.trim() || "Guest";
+  const isNew = !chStoreGetProfile(name);
   const profile = {
-    name: qState.answers.name.trim() || "Guest",
+    name,
     gender: qState.answers.gender,
     skinType: qState.answers.skinType,
     skinIssues: qState.answers.skinIssues,
@@ -201,7 +220,25 @@ function qSubmit(){
     updatedAt: new Date().toISOString()
   };
   chStoreSaveProfile(profile);
-  window.location.href = "dashboard.html";
+  const skin = DB_SKIN_TYPES.find(s => s.id === profile.skinType);
+  const hair = DB_HAIR_TYPES.find(h => h.id === profile.hairType);
+  const chips = [];
+  if(skin) chips.push(`<span class="chp-chip" style="--c:var(--blue);--k:var(--blue-ink)">${qEsc(skin.name)} skin</span>`);
+  if(hair) chips.push(`<span class="chp-chip" style="--c:var(--purple);--k:var(--purple-ink)">${qEsc(hair.name)}</span>`);
+  (profile.skinIssues || []).slice(0, 3).forEach(id => { const x = DB_SKIN_ISSUES.find(i => i.id === id); if(x) chips.push(`<span class="chp-chip" style="--c:var(--pink);--k:var(--pink-ink)">${qEsc(x.name)}</span>`); });
+  chUI.flash(isNew ? "Profile created" : "Profile updated");
+  const go = () => chUI.go("dashboard.html");
+  chUI.popup({
+    tone: "success", icon: "check",
+    title: isNew ? `Profile created, ${name}!` : `Profile updated, ${name}!`,
+    text: "Your weekly routine, hair plan and product picks are ready.",
+    html: `<div class="chp-chips">${chips.join("")}</div>`,
+    dismissible: false,
+    actions: [
+      { label: "View my plan", kind: "primary", close: false, onClick: go },
+      { label: "Edit answers", kind: "secondary", onClick: function(){ try{ sessionStorage.removeItem("chFlash"); }catch(e){} qJump(0); } }
+    ]
+  });
 }
 
 document.addEventListener("DOMContentLoaded", function(){

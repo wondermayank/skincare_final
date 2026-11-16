@@ -87,27 +87,22 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
     <div class="wrap">
       <p class="label-uppercase" style="color:var(--primary);">Library</p>
       <h1 class="display-md mt-sm mb-sm">Product Library</h1>
-      <p class="body-light" style="max-width:520px;">Every product in the Care Helper database. Use the filters to narrow by category. Your personalised picks are highlighted if you have a saved profile.</p>
+      <p class="body-light" style="max-width:520px;">Every product in the Care Helper database. Filter by category and tap a card for a quick view. Your personalised picks are highlighted if you have a saved profile.</p>
     </div>
   </section>
 
-  <section class="section section--light">
+  <div class="pl-bar" role="region" aria-label="Product filters">
+    <div class="wrap"><div class="pl-chips" id="filter-bar"></div></div>
+  </div>
+
+  <section class="section section--light" style="padding-top:var(--sp-xl)">
     <div class="wrap">
-
-      <!-- Filter bar -->
-      <div class="filter-bar" id="filter-bar"></div>
-
-      <!-- Search -->
-      <div class="field" style="max-width:320px; margin-bottom:var(--sp-xl);">
-        <input id="search-input" type="search" placeholder="Search products…" oninput="filterProducts()" />
+      <div class="pl-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search products..." aria-label="Search products" autocomplete="off">
       </div>
-
-      <!-- Results count -->
-      <p class="caption mb-md" id="results-count"></p>
-
-      <!-- Product grid -->
-      <div class="grid grid-3" id="product-grid" style="align-items:start;"></div>
-
+      <p class="caption mb-md" id="results-count" aria-live="polite"></p>
+      <div class="grid grid-3" id="product-grid" style="align-items:stretch;"></div>
     </div>
   </section>
 
@@ -237,15 +232,14 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 <script src="icons.js"></script>
 <script src="store.js"></script>
 <script src="theme.js"></script>
+<script src="ui.js"></script>
 <script src="routine-engine.js"></script>
 <script src="nav.js"></script>
 <script src="onboarding.js"></script>
 <script>
 /* ===========================================================
-   PRODUCTS PAGE — inline JS (self-contained)
+   PRODUCTS PAGE: sticky pill filters, quick view, skeletons, empty state
    =========================================================== */
-
-// Merge all products into one flat list with a "source" label
 const ALL_PRODUCTS = [
   ...DB_SKIN_PRODUCTS.map(p  => ({ ...p, source: "Skin Care" })),
   ...DB_HAIR_PRODUCTS.map(p  => ({ ...p, source: "Hair Care" })),
@@ -253,93 +247,139 @@ const ALL_PRODUCTS = [
   ...DB_PERSONAL_CARE.map(p  => ({ ...p, source: "Personal Care" })),
   ...DB_MAKEUP_PRODUCTS.map(p => ({ ...p, source: "Makeup" }))
 ];
-
 const CATEGORIES = ["All", "Skin Care", "Hair Care", "Bath & Body", "Makeup", "Personal Care"];
+const SRC_TINT = { "Skin Care":"blue", "Hair Care":"purple", "Bath & Body":"teal", "Makeup":"pink", "Personal Care":"orange" };
 let activeCategory = "All";
 let profilePicks = new Set();
+let renderTimer = null;
+const pe = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-// Determine which products are in the current user's plan
 (function loadProfilePicks() {
   const profile = chStoreGetCurrentProfile();
   if (!profile) return;
   const plan = buildFullPlan(profile);
-  const sp = plan.skinPlan.products;
-  const hp = plan.hairPlan;
-  const mp = plan.makeupPlan;
-  const bp = plan.bathPlan;
-
-  [sp.cleanser, sp.moisturizer, sp.sunscreen, sp.amSerum, sp.pmSerum,
-   sp.eyeCream, sp.treatment, sp.mask,
+  const sp = plan.skinPlan.products, hp = plan.hairPlan, mp = plan.makeupPlan, bp = plan.bathPlan;
+  [sp.cleanser, sp.moisturizer, sp.sunscreen, sp.amSerum, sp.pmSerum, sp.eyeCream, sp.treatment, sp.mask,
    hp.shampoo, hp.conditioner, hp.oil, hp.leaveIn, hp.heatProtectant]
     .filter(Boolean).forEach(p => profilePicks.add(p.id));
-
   (mp.steps || []).forEach(s => { if (s.product) profilePicks.add(s.product.id); });
   (bp.bathItems || []).forEach(p => profilePicks.add(p.id));
   (bp.personalCare || []).forEach(p => profilePicks.add(p.id));
 })();
 
+function countFor(cat){ return cat === "All" ? ALL_PRODUCTS.length : ALL_PRODUCTS.filter(p => p.source === cat).length; }
+
 function buildFilterBar() {
   const bar = document.getElementById("filter-bar");
-  if (!bar) return;
   bar.innerHTML = CATEGORIES.map(cat =>
-    `<button class="filter-chip${cat === activeCategory ? " active" : ""}" onclick="setCategory('${cat}')">${cat}</button>`
+    `<button type="button" class="pl-chip" aria-pressed="${cat === activeCategory}" data-cat="${pe(cat)}">${pe(cat)}<em>${countFor(cat)}</em></button>`
   ).join("");
+  bar.querySelectorAll(".pl-chip").forEach(b => b.addEventListener("click", () => setCategory(b.dataset.cat)));
 }
 
 function setCategory(cat) {
   activeCategory = cat;
   buildFilterBar();
-  filterProducts();
+  const on = document.querySelector('.pl-chip[aria-pressed="true"]');
+  if (on && on.scrollIntoView) on.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  filterProducts(true);
 }
 
-function filterProducts() {
-  const query = (document.getElementById("search-input")?.value || "").toLowerCase().trim();
-  const grid  = document.getElementById("product-grid");
-  const count = document.getElementById("results-count");
-  if (!grid) return;
+function skeletons() {
+  return Array.from({ length: 6 }, () => `
+    <div class="pcard sk" aria-hidden="true">
+      <div class="pc-top"><span class="pc-ico sk-line"></span><div style="flex:1"><div class="sk-line" style="height:14px;width:80%"></div><div class="sk-line" style="height:11px;width:50%;margin-top:8px"></div></div></div>
+      <div class="sk-line" style="height:12px"></div><div class="sk-line" style="height:12px;width:90%"></div><div class="sk-line" style="height:12px;width:60%"></div>
+    </div>`).join("");
+}
 
-  let results = ALL_PRODUCTS.filter(p => {
+function getResults() {
+  const query = (document.getElementById("search-input").value || "").toLowerCase().trim();
+  const results = ALL_PRODUCTS.filter(p => {
     const matchCat = activeCategory === "All" || p.source === activeCategory;
-    const matchQ   = !query ||
-      p.name.toLowerCase().includes(query) ||
-      (p.desc || "").toLowerCase().includes(query) ||
-      (p.category || "").toLowerCase().includes(query) ||
-      (p.source || "").toLowerCase().includes(query);
+    const matchQ = !query || p.name.toLowerCase().includes(query) || (p.desc || "").toLowerCase().includes(query) ||
+      (p.category || "").toLowerCase().includes(query) || (p.source || "").toLowerCase().includes(query);
     return matchCat && matchQ;
   });
+  results.sort((a, b) => (profilePicks.has(a.id) ? 0 : 1) - (profilePicks.has(b.id) ? 0 : 1) || a.source.localeCompare(b.source) || a.category.localeCompare(b.category));
+  return { results, query };
+}
 
-  // Sort: profile picks first
-  results.sort((a, b) => {
-    const pa = profilePicks.has(a.id) ? 0 : 1;
-    const pb = profilePicks.has(b.id) ? 0 : 1;
-    return pa - pb || a.source.localeCompare(b.source) || a.category.localeCompare(b.category);
+function cardHtml(p) {
+  const isPick = profilePicks.has(p.id), t = SRC_TINT[p.source] || "blue";
+  return `
+    <article class="pcard${isPick ? " is-pick" : ""}" data-id="${pe(p.id)}">
+      ${isPick ? `<span class="pc-pick">Your pick</span>` : ""}
+      <div class="pc-top">
+        <span class="pc-ico" style="--c:var(--${t});--k:var(--${t}-ink)">${chCatIcon(p.category, p.icon)}</span>
+        <div><p class="pc-name">${pe(p.name)}</p><p class="pc-cat">${pe(p.source)} · ${pe(p.category)}</p></div>
+      </div>
+      <p class="pc-desc">${pe(p.desc || "")}</p>
+      <div class="pc-foot">
+        ${(p.tags && p.tags.length) ? `<span class="pc-warn">${icon("alert-triangle")}Contains ${pe(p.tags[0])}${p.tags.length > 1 ? " +" + (p.tags.length - 1) : ""}</span>` : ""}
+        <button type="button" class="pc-qv" data-qv="${pe(p.id)}" aria-label="Quick view: ${pe(p.name)}">${icon("eye")}Quick view</button>
+      </div>
+    </article>`;
+}
+
+function emptyHtml(query) {
+  return `<div class="es">
+    <div class="es-ico">${icon("search")}</div>
+    <h3>No products found</h3>
+    <p>${query ? `Nothing matches "${pe(query)}"${activeCategory !== "All" ? " in " + pe(activeCategory) : ""}. Try a different word or clear the filters.` : "There are no products in this category yet."}</p>
+    <button type="button" class="btn btn-primary" id="es-clear">Clear search and filters</button>
+  </div>`;
+}
+
+function filterProducts(withSkeleton) {
+  const grid = document.getElementById("product-grid");
+  const count = document.getElementById("results-count");
+  clearTimeout(renderTimer);
+  const draw = () => {
+    const { results, query } = getResults();
+    grid.removeAttribute("aria-busy");
+    count.textContent = results.length ? `${results.length} product${results.length !== 1 ? "s" : ""}` : "";
+    grid.innerHTML = results.length ? results.map(cardHtml).join("") : emptyHtml(query);
+    const clr = document.getElementById("es-clear");
+    if (clr) clr.addEventListener("click", () => { document.getElementById("search-input").value = ""; setCategory("All"); });
+  };
+  if (withSkeleton && !(window.chUI && chUI.reduce)) {
+    grid.setAttribute("aria-busy", "true");
+    grid.innerHTML = skeletons();
+    renderTimer = setTimeout(draw, withSkeleton === "first" ? 650 : 260);
+  } else draw();
+}
+
+function openQuickView(id) {
+  const p = ALL_PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const t = SRC_TINT[p.source] || "blue", isPick = profilePicks.has(p.id);
+  const rows = [];
+  if (p.freq) rows.push(`<div class="qv-row">${icon("calendar")}<span><b>How often:</b> ${pe(p.freq)}</span></div>`);
+  if (p.suitableFor && !p.suitableFor.includes("all")) rows.push(`<div class="qv-row">${icon("check")}<span><b>Best for:</b> ${pe(p.suitableFor.join(", "))}</span></div>`);
+  if (p.tags && p.tags.length) rows.push(`<div class="qv-row">${icon("alert-triangle")}<span><b>Contains:</b> ${pe(p.tags.join(", "))}. Skip it if this is on your avoid list.</span></div>`);
+  if (p.step) rows.push(`<div class="qv-row">${icon("sun")}<span><b>When:</b> ${pe(p.step === "both" ? "Morning and evening" : p.step === "AM" ? "Morning" : p.step === "PM" ? "Evening" : p.step)}</span></div>`);
+  chUI.popup({
+    tone: "primary", className: "chp-qv", vars: `--c:var(--${t});--k:var(--${t}-ink)`,
+    iconHtml: chCatIcon(p.category, p.icon),
+    title: p.name,
+    html: `<div class="qv-badges"><span class="chp-chip">${pe(p.source)}</span><span class="chp-chip" style="--c:var(--${t});--k:var(--${t}-ink)">${pe(p.category)}</span>${isPick ? `<span class="chp-chip" style="--c:var(--primary);--k:var(--on-primary)">Your pick</span>` : ""}</div>
+      <p class="chp-text">${pe(p.desc || "")}</p>${rows.length ? `<div class="qv-rows">${rows.join("")}</div>` : ""}`,
+    actions: [
+      { label: "Ask Tiny", kind: "secondary", onClick: () => { if (window.tinyAiPrefill) setTimeout(() => tinyAiPrefill("Tell me about " + p.name + ": who is it for and how do I use it?"), 280); } },
+      { label: "Done", kind: "primary" }
+    ]
   });
-
-  if (count) count.textContent = `${results.length} product${results.length !== 1 ? "s" : ""}`;
-
-  grid.innerHTML = results.map(p => {
-    const isPick = profilePicks.has(p.id);
-    return `
-      <div class="card" style="padding:var(--sp-md); position:relative; ${isPick ? "border:1.5px solid var(--primary);" : ""}">
-        ${isPick ? `<span class="label-uppercase" style="position:absolute;top:var(--sp-sm);right:var(--sp-sm);color:var(--primary);font-size:10px;">Your Pick</span>` : ""}
-        <div class="flex gap-sm items-start mb-sm">
-          <span style="color:var(--primary); flex-shrink:0;">${icon(p.icon || "sparkle", "icon-lg")}</span>
-          <div>
-            <p class="body-sm" style="font-weight:600; margin:0 0 2px;">${p.name}</p>
-            <p class="caption" style="margin:0;">${p.source} · ${p.category}</p>
-          </div>
-        </div>
-        <p class="caption">${p.desc || ""}</p>
-        ${(p.tags && p.tags.length) ? `<p class="caption mt-xs" style="color:var(--warning);">${icon("alert-triangle")} Contains: ${p.tags.join(", ")}</p>` : ""}
-        ${(p.suitableFor && !p.suitableFor.includes("all")) ? `<p class="caption mt-xs" style="color:var(--muted);">Best for: ${(p.suitableFor).join(", ")}</p>` : ""}
-        ${p.freq ? `<p class="caption mt-xs">${icon("calendar")} ${p.freq}</p>` : ""}
-      </div>`;
-  }).join("") || `<p class="body-light" style="grid-column:1/-1; color:var(--muted);">No products match your search.</p>`;
 }
 
 document.addEventListener("DOMContentLoaded", function () {
   buildFilterBar();
-  filterProducts();
+  document.getElementById("search-input").addEventListener("input", () => filterProducts(false));
+  document.getElementById("product-grid").addEventListener("click", e => {
+    const card = e.target.closest(".pcard:not(.sk)");
+    if (card) openQuickView(card.dataset.id);
+  });
+  filterProducts("first");
 });
 </script>
 <script src="tiny-ai.js"></script>

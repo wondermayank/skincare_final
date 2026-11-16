@@ -9,7 +9,7 @@
    returning visitors get the update instead of a stale cache.
    =========================================================== */
 
-const CACHE_VERSION = "care-helper-v4";
+const CACHE_VERSION = "care-helper-v5";
 
 const PRECACHE_URLS = [
   "index.html",
@@ -23,6 +23,9 @@ const PRECACHE_URLS = [
   "icons.js",
   "store.js",
   "theme.js",
+  "ui.js",
+  "hero-560.webp",
+  "hero-860.webp",
   "nav.js",
   "kit.js",
   "onboarding.js",

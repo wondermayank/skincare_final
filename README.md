@@ -63,3 +63,15 @@ Routines and AI replies are **general guidance, not medical or dermatological ad
 ---
 
 Made with ❤️ in India by **Wondermayank**
+
+## v3 interface polish
+
+- Hero image, bento start cards, "Welcome back" card and animated welcome popup on first visit
+- Quiz: pill progress bar ("Step 3 of 7"), large clay answer tiles with custom skin and hair icons, review step with edit buttons, animated "Profile created" popup
+- Product Library: sticky pill filters, quick-view popup, loading skeletons, empty states
+- Progress Log: before/after slider (drag or arrow keys) and a timeline / grid toggle
+- Toasts ("Profile switched", "Saved to your log", ...) and a popup when switching or deleting a profile
+- Page fade transitions and scroll-in cards (both off when reduced motion is requested)
+- Tiny chat: "Tiny is live" header, typing animation, tappable suggested questions, full-screen sheet on phones
+- Custom line icons for skin types, hair types and routine steps (icons.js)
+- New shared file: ui.js (toast, popup, confirm, reveal, page transitions)

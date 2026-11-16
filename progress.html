@@ -122,14 +122,37 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
         </div>
       </div>
 
+      <div class="mt-xl" id="compare-block" hidden>
+        <h2 class="title-md mb-md">Before and after</h2>
+        <div class="cmp-card">
+          <div class="cmp" id="cmp" role="group" aria-label="Before and after comparison">
+            <img id="cmp-before" alt="Before photo" draggable="false">
+            <img id="cmp-after" class="c-after" alt="After photo" draggable="false">
+            <span class="cmp-tag b" id="cmp-tag-b">Before</span><span class="cmp-tag a" id="cmp-tag-a">After</span>
+            <i class="cmp-line"></i>
+            <button type="button" class="cmp-knob" id="cmp-knob" role="slider" aria-label="Move divider between before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></button>
+          </div>
+          <div>
+            <span class="pick-label">Before</span><div class="pick-row" id="pick-before"></div>
+            <span class="pick-label">After</span><div class="pick-row" id="pick-after"></div>
+            <p class="caption">Drag the divider, or use the arrow keys when it is focused.</p>
+          </div>
+        </div>
+      </div>
+
       <div class="mt-xl">
-        <div class="flex items-center justify-between mb-md">
-          <h2 class="title-md">Your timeline</h2>
-          <span class="caption" id="entry-count"></span>
+        <div class="flex items-center justify-between mb-md" style="flex-wrap:wrap;gap:12px">
+          <div><h2 class="title-md">Your log</h2><span class="caption" id="entry-count"></span></div>
+          <div class="seg" role="group" aria-label="Log view">
+            <button type="button" id="view-tl" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v18"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><path d="M11 7h9M11 17h9"/></svg>Timeline</button>
+            <button type="button" id="view-grid" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Grid</button>
+          </div>
         </div>
         <div id="timeline-wrap">
-          <div class="empty-result" id="timeline-empty">
-            <p class="body-md">No photos logged yet. Add your first one above to start tracking.</p>
+          <div class="es" id="timeline-empty">
+            <div class="es-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+            <h3>No photos logged yet</h3>
+            <p>Add your first photo above to start tracking. With two or more photos you can compare before and after.</p>
           </div>
           <div class="progress-timeline hidden" id="timeline-list"></div>
         </div>
@@ -270,6 +293,7 @@ var c=document.getElementById('metaScheme');if(c)c.setAttribute('content',t);})(
 <script src="icons.js"></script>
 <script src="store.js"></script>
 <script src="theme.js"></script>
+<script src="ui.js"></script>
 <script src="nav.js"></script>
 <script src="onboarding.js"></script>
 <script src="progress-store.js"></script>
@@ -321,8 +345,9 @@ async function progSaveEntry() {
     });
     progResetUpload();
     await progLoadTimeline();
+    chUI.toast("Saved to your log");
   } catch (e) {
-    alert("Couldn't save that photo. " + (e && e.message ? e.message : "Please try again."));
+    chUI.toast("Couldn't save that photo. " + (e && e.message ? e.message : "Please try again."), { type: "error" });
   } finally {
     saveBtn.disabled = false;
     saveBtn.textContent = "Save to Log";
@@ -344,6 +369,105 @@ function progGroupByDay(entries) {
   return groups;
 }
 
+let viewMode = "tl";
+let cmpBefore = null, cmpAfter = null, cmpPos = 50;
+
+function progWeek(e) {
+  const first = currentEntries[currentEntries.length - 1];
+  return Math.floor((e.takenAt - first.takenAt) / (7 * 864e5)) + 1;
+}
+
+function progShortDate(ts) {
+  return new Date(ts).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+}
+
+function renderPickRow(rowId, selectedId, onPick) {
+  const row = document.getElementById(rowId);
+  row.innerHTML = currentEntries.slice().reverse().map(e => `
+    <button type="button" class="pick" aria-pressed="${e.id === selectedId}" data-id="${progEsc(e.id)}" aria-label="${progEsc(progFormatDate(e.takenAt))}">
+      <span><img src="${e.photoUrl}" alt=""></span>${progEsc(progShortDate(e.takenAt))}
+    </button>`).join("");
+  row.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => onPick(b.dataset.id)));
+}
+
+function setCmpPos(p) {
+  cmpPos = Math.max(0, Math.min(100, p));
+  const el = document.getElementById("cmp");
+  el.style.setProperty("--pos", cmpPos + "%");
+  document.getElementById("cmp-knob").setAttribute("aria-valuenow", String(Math.round(cmpPos)));
+}
+
+function renderCompare() {
+  const block = document.getElementById("compare-block");
+  if (currentEntries.length < 2) { block.hidden = true; return; }
+  block.hidden = false;
+  const oldest = currentEntries[currentEntries.length - 1], newest = currentEntries[0];
+  if (!currentEntries.find(e => e.id === cmpBefore)) cmpBefore = oldest.id;
+  if (!currentEntries.find(e => e.id === cmpAfter)) cmpAfter = newest.id;
+  const b = currentEntries.find(e => e.id === cmpBefore), a = currentEntries.find(e => e.id === cmpAfter);
+  document.getElementById("cmp-before").src = b.photoUrl;
+  document.getElementById("cmp-after").src = a.photoUrl;
+  document.getElementById("cmp-tag-b").textContent = "Before · " + progShortDate(b.takenAt);
+  document.getElementById("cmp-tag-a").textContent = "After · " + progShortDate(a.takenAt);
+  renderPickRow("pick-before", cmpBefore, id => { cmpBefore = id; renderCompare(); });
+  renderPickRow("pick-after", cmpAfter, id => { cmpAfter = id; renderCompare(); });
+  setCmpPos(cmpPos);
+}
+
+function wireCompare() {
+  const el = document.getElementById("cmp"), knob = document.getElementById("cmp-knob");
+  let down = false;
+  const move = x => { const r = el.getBoundingClientRect(); setCmpPos((x - r.left) / r.width * 100); };
+  el.addEventListener("pointerdown", e => { down = true; el.setPointerCapture(e.pointerId); move(e.clientX); });
+  el.addEventListener("pointermove", e => { if (down) move(e.clientX); });
+  ["pointerup", "pointercancel"].forEach(t => el.addEventListener(t, () => { down = false; }));
+  knob.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); setCmpPos(cmpPos - 5); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); setCmpPos(cmpPos + 5); }
+    else if (e.key === "Home") { e.preventDefault(); setCmpPos(0); }
+    else if (e.key === "End") { e.preventDefault(); setCmpPos(100); }
+  });
+}
+
+function setView(mode) {
+  viewMode = mode;
+  document.getElementById("view-tl").setAttribute("aria-pressed", String(mode === "tl"));
+  document.getElementById("view-grid").setAttribute("aria-pressed", String(mode === "grid"));
+  renderLog();
+}
+
+function renderLog() {
+  const list = document.getElementById("timeline-list");
+  if (viewMode === "tl") {
+    list.className = "tl";
+    list.innerHTML = currentEntries.map(e => `
+      <button type="button" class="tl-item" data-id="${progEsc(e.id)}">
+        <span class="tl-img"><img src="${e.photoUrl}" alt="Progress photo from ${progEsc(progFormatDate(e.takenAt))}" loading="lazy"></span>
+        <span>
+          <span class="tl-date">${progEsc(progFormatDate(e.takenAt))}</span>
+          <span class="tl-meta"><span>Week ${progWeek(e)}</span><span>${DAY_NAMES[e.dayOfWeek]}</span></span>
+          <span class="tl-note${e.note ? "" : " none"}" style="display:block">${progEsc(e.note || "No note added.")}</span>
+        </span>
+      </button>`).join("");
+    list.querySelectorAll(".tl-item").forEach(el => el.addEventListener("click", () => progOpenLightbox(el.dataset.id)));
+  } else {
+    list.className = "progress-timeline";
+    const groups = progGroupByDay(currentEntries);
+    list.innerHTML = groups.map(g => `
+      <div class="progress-day-group">
+        <div class="progress-day-label">${progEsc(g.label)}</div>
+        <div class="progress-grid">
+          ${g.entries.map(e => `
+            <div class="progress-entry" data-id="${progEsc(e.id)}">
+              <img src="${e.photoUrl}" alt="Progress photo from ${progEsc(g.label)}" loading="lazy">
+              <div class="progress-entry-date">${DAY_NAMES[e.dayOfWeek].slice(0,3)}</div>
+            </div>`).join("")}
+        </div>
+      </div>`).join("");
+    list.querySelectorAll(".progress-entry").forEach(el => el.addEventListener("click", () => progOpenLightbox(el.dataset.id)));
+  }
+}
+
 async function progLoadTimeline() {
   progressRevokeUrls(currentEntries);
   const profileName = progCurrentProfileName();
@@ -352,37 +476,19 @@ async function progLoadTimeline() {
   const empty = document.getElementById("timeline-empty");
   const list = document.getElementById("timeline-list");
   const count = document.getElementById("entry-count");
-
   count.textContent = currentEntries.length ? `${currentEntries.length} photo${currentEntries.length === 1 ? "" : "s"}` : "";
 
   if (!currentEntries.length) {
     empty.classList.remove("hidden");
     list.classList.add("hidden");
     list.innerHTML = "";
+    document.getElementById("compare-block").hidden = true;
     return;
   }
-
   empty.classList.add("hidden");
   list.classList.remove("hidden");
-
-  const groups = progGroupByDay(currentEntries);
-  list.innerHTML = groups.map(g => `
-    <div class="progress-day-group">
-      <div class="progress-day-label">${progEsc(g.label)}</div>
-      <div class="progress-grid">
-        ${g.entries.map(e => `
-          <div class="progress-entry" data-id="${progEsc(e.id)}">
-            <img src="${e.photoUrl}" alt="Progress photo from ${progEsc(g.label)}" loading="lazy">
-            <div class="progress-entry-date">${DAY_NAMES[e.dayOfWeek].slice(0,3)}</div>
-          </div>
-        `).join("")}
-      </div>
-    </div>
-  `).join("");
-
-  list.querySelectorAll(".progress-entry").forEach(el => {
-    el.addEventListener("click", () => progOpenLightbox(el.dataset.id));
-  });
+  renderLog();
+  renderCompare();
 }
 
 function progOpenLightbox(id) {
@@ -402,10 +508,12 @@ function progCloseLightbox() {
 async function progDeleteCurrentLightboxEntry() {
   const id = document.getElementById("lightbox-delete-btn").dataset.id;
   if (!id) return;
-  if (!confirm("Delete this photo? This can't be undone.")) return;
-  await progressDeleteEntry(id);
   progCloseLightbox();
+  const ok = await chUI.confirm({ title: "Delete this photo?", text: "It will be removed from this device. This can't be undone.", ok: "Delete photo" });
+  if (!ok) return;
+  await progressDeleteEntry(id);
   await progLoadTimeline();
+  chUI.toast("Photo deleted", { type: "info", icon: "trash" });
 }
 
 /* ── wiring ── */
@@ -442,6 +550,9 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.key === "Escape" && !document.getElementById("lightbox").hidden) progCloseLightbox();
   });
 
+  document.getElementById("view-tl").addEventListener("click", () => setView("tl"));
+  document.getElementById("view-grid").addEventListener("click", () => setView("grid"));
+  wireCompare();
   progLoadTimeline();
 });
 

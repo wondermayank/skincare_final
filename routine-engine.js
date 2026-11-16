@@ -66,22 +66,22 @@ function buildSkinCarePlan(profile){
 
   const week = DAYS.map((day, i) => {
     const am = [];
-    if(cleanser) am.push({ label: cleanser.name, icon: cleanser.icon });
-    if(amSerum) am.push({ label: amSerum.name, icon: amSerum.icon });
-    if(eyeCream) am.push({ label: eyeCream.name, icon: eyeCream.icon });
-    if(moisturizer) am.push({ label: moisturizer.name, icon: moisturizer.icon });
-    if(sunscreen) am.push({ label: sunscreen.name, icon: sunscreen.icon });
+    if(cleanser) am.push({ label: cleanser.name, icon: cleanser.icon, cat: cleanser.category });
+    if(amSerum) am.push({ label: amSerum.name, icon: amSerum.icon, cat: amSerum.category });
+    if(eyeCream) am.push({ label: eyeCream.name, icon: eyeCream.icon, cat: eyeCream.category });
+    if(moisturizer) am.push({ label: moisturizer.name, icon: moisturizer.icon, cat: moisturizer.category });
+    if(sunscreen) am.push({ label: sunscreen.name, icon: sunscreen.icon, cat: sunscreen.category });
 
     const pm = [];
-    if(cleanser) pm.push({ label: cleanser.name, icon: cleanser.icon });
+    if(cleanser) pm.push({ label: cleanser.name, icon: cleanser.icon, cat: cleanser.category });
     if(treatment && treatmentDays.includes(i)){
-      pm.push({ label: treatment.name, icon: treatment.icon, isActive:true });
+      pm.push({ label: treatment.name, icon: treatment.icon, cat: treatment.category, isActive:true });
     } else if(pmSerum){
-      pm.push({ label: pmSerum.name, icon: pmSerum.icon });
+      pm.push({ label: pmSerum.name, icon: pmSerum.icon, cat: pmSerum.category });
     }
-    if(eyeCream) pm.push({ label: eyeCream.name, icon: eyeCream.icon });
-    if(mask && i === 6) pm.push({ label: mask.name, icon: mask.icon, isActive:true });
-    if(moisturizer) pm.push({ label: moisturizer.name, icon: moisturizer.icon });
+    if(eyeCream) pm.push({ label: eyeCream.name, icon: eyeCream.icon, cat: eyeCream.category });
+    if(mask && i === 6) pm.push({ label: mask.name, icon: mask.icon, cat: mask.category, isActive:true });
+    if(moisturizer) pm.push({ label: moisturizer.name, icon: moisturizer.icon, cat: moisturizer.category });
 
     return { day, am, pm };
   });

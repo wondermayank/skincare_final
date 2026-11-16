@@ -47,7 +47,7 @@
 
   /* ---------- TOAST ---------- */
   var toast=document.getElementById('toast'),toastT;
-  window.thunderSay=function(msg){ if(!toast) return; toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ toast.classList.remove('show'); },1800); };
+  window.thunderSay=function(msg){ if(window.chUI) return chUI.toast(msg); if(!toast) return; toast.textContent=msg; toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ toast.classList.remove('show'); },1800); };
 
   /* ---------- FLOATING DOCK (below 1024px) ---------- */
   var dock=document.querySelector('.dock');
@@ -65,7 +65,7 @@
       b.addEventListener('click',function(){
         btns.forEach(function(o){ o.removeAttribute('aria-current'); });
         b.setAttribute('aria-current','page'); active=b; place();
-        var href=b.getAttribute('data-href'); if(href) location.href=href;
+        var href=b.getAttribute('data-href'); if(href){ if(window.chUI) chUI.go(href); else location.href=href; }
       });
     });
     var lastY=window.pageYOffset,tick=false;

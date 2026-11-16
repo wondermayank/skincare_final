@@ -48,10 +48,62 @@ const ICONS = {
   "star":            `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
   "alert-triangle":  `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
   "droplet-off":     `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.46 16.46A7.97 7.97 0 0 1 12 20c-4.42 0-8-3.58-8-8 0-1.65.5-3.18 1.35-4.46M19.93 13.48A8.05 8.05 0 0 0 20 12.41"/><path d="m2 2 20 20"/><path d="M12 2.69l4.24 4.24"/></svg>`,
+  "skin-oily": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2s-6 6.4-6 10.6a6 6 0 0 0 12 0C18 9.6 12 3.2 12 3.2z"/><path d="M9.3 14.2a2.8 2.8 0 0 0 2.2 2.6"/></svg>`,
+  "skin-dry": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2s-6 6.4-6 10.6a6 6 0 0 0 12 0C18 9.6 12 3.2 12 3.2z"/><path d="m12.6 8.6-2 3.2 2.6 1.8-1.8 3.2"/></svg>`,
+  "skin-combo": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4v17.2"/><path d="M7.4 9.2h.01M8.8 12.6h.01M7 15.4h.01"/><path d="M15.4 8.6h2.2M15 12h3M15.4 15.4h2.2"/></svg>`,
+  "skin-normal": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M9 9.8h.01M15 9.8h.01"/><path d="M8.6 14c.9 1.5 2.1 2.2 3.4 2.2s2.5-.7 3.4-2.2"/></svg>`,
+  "skin-sensitive": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4s-7.6-4.4-7.6-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.6 2.6c0 5.8-7.6 10.2-7.6 10.2z"/><path d="M9 3.6 10.2 5.6M15 3.6 13.8 5.6M12 2.6v2"/></svg>`,
+  "hair-straight": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M12 3v18M16 4v16"/></svg>`,
+  "hair-wavy": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3c3 3-3 6 0 9s-3 6 0 9"/><path d="M16 3c3 3-3 6 0 9s-3 6 0 9"/></svg>`,
+  "hair-curly": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 0 6 3 3 0 0 0 0 6 3 3 0 0 1 0 6"/></svg>`,
+  "hair-coily": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4a2 2 0 0 1 0 4 2 2 0 0 0 0 4 2 2 0 0 1 0 4 2 2 0 0 0 0 4"/><path d="M16 4a2 2 0 0 1 0 4 2 2 0 0 0 0 4 2 2 0 0 1 0 4 2 2 0 0 0 0 4"/></svg>`,
+  "hair-fine": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6v12M9 4v16M12 3v18M15 4v16M18 6v12"/></svg>`,
+  "hair-thick": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V8.5a5 5 0 0 1 10 0V20"/><path d="M10.5 20V9M13.5 20V9"/></svg>`,
+  "scalp-oily": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5a8 8 0 0 1 16 0"/><path d="M8 17s-1.3 1.5-1.3 2.4a1.3 1.3 0 0 0 2.6 0C9.3 18.5 8 17 8 17zM16 17s-1.3 1.5-1.3 2.4a1.3 1.3 0 0 0 2.6 0C17.3 18.5 16 17 16 17z"/></svg>`,
+  "scalp-dry": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5a8 8 0 0 1 16 0"/><path d="M8 17.4h.01M12 19.6h.01M16 17.4h.01M10 16.2h.01M14 16.4h.01"/></svg>`,
+  "scalp-flake": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5a8 8 0 0 1 16 0"/><path d="m8 16.6 1.5 1.5L8 19.6l-1.5-1.5zM15.6 16l1.5 1.5-1.5 1.5-1.5-1.5z"/></svg>`,
+  "step-cleanser": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3.2h4v2.6h-4z"/><path d="M8.2 5.8h7.6v14a1 1 0 0 1-1 1H9.2a1 1 0 0 1-1-1z"/><path d="M8.2 11h7.6"/><circle cx="18.4" cy="4.6" r="1.4"/><circle cx="20.4" cy="8.4" r=".9"/></svg>`,
+  "step-toner": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8.4h6v11.4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M10 8.4V5.4h4v3"/><path d="M14 4.2h2.8"/><path d="M19.4 3.4h.01M19.8 6h.01M18.6 8.4h.01"/></svg>`,
+  "step-serum": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3.6a1.5 1.5 0 0 1 3 0V7h-3z"/><path d="M12 7v2.6"/><path d="M8.6 9.6h6.8v9.2a2 2 0 0 1-2 2h-2.8a2 2 0 0 1-2-2z"/><path d="M8.6 13.6h6.8"/></svg>`,
+  "step-moisturizer": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9.2" width="16" height="11" rx="3"/><path d="M5.6 9.2V7.4a2 2 0 0 1 2-2h8.8a2 2 0 0 1 2 2v1.8"/><path d="M8 14.8h8"/></svg>`,
+  "step-sunscreen": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 21h6V11.4L9.5 8l-3 3.4z"/><circle cx="17" cy="7" r="2.3"/><path d="M17 2.4v1M17 10.6v1M12.4 7h1M20.6 7h1M13.8 3.8l.7.7M19.5 9.5l.7.7M20.2 3.8l-.7.7"/></svg>`,
+  "step-mask": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.2C5 5 8 3 12 3s7 2 7 5.2v3.8c0 4.2-3 8.4-7 8.4s-7-4.2-7-8.4z"/><path d="M8.6 10h2M13.4 10h2"/><path d="M10 15.4c1.2.8 2.8.8 4 0"/></svg>`,
+  "step-eye": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12S6 6.2 12 6.2 21.4 12 21.4 12 18 17.8 12 17.8 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.6"/></svg>`,
+  "step-treatment": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.2l-5 8.8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8.8V3"/><path d="M7.6 15h8.8"/></svg>`,
+  "step-exfoliate": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M8.6 9.4h.01M12.2 7.8h.01M15.6 10h.01M9.6 13.6h.01M14 14.6h.01M12 11.6h.01"/></svg>`,
+  "step-lip": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2-3 4-4 6-3.2L12 10l3-1.2c2-.8 4 .2 6 3.2-2 4-5 6-9 6s-7-2-9-6z"/><path d="M3 12h18"/></svg>`,
+  "ban": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="m6 6 12 12"/></svg>`,
+  "compare": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18"/><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>`,
+  "timeline": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><path d="M11 7h9M11 17h9"/></svg>`,
+  "eye": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 12S6 6.2 12 6.2 21.4 12 21.4 12 18 17.8 12 17.8 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.6"/></svg>`,
+  "camera": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+  "image": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg>`,
+  "chat": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>`,
+  "send": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>`,
+  "trash": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>`,
+  "plus": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`,
+  "swap": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>`,
+  "filter": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>`,
+  "lock": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>`,
+  "clipboard": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4h6v3H9z"/><path d="m9 14 2 2 4-4"/></svg>`,
+  "flask": `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6.2l-5 8.8a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-8.8V3"/><path d="M7.6 15h8.8"/></svg>`,
 };
 
 function icon(name, extraClass) {
   const svg = ICONS[name] || ICONS["sparkle"];
   if (!extraClass) return svg;
   return svg.replace('class="icon"', `class="icon ${extraClass}"`);
+}
+
+/* Category -> custom line icon (same 24px grid, round caps as the header icons) */
+const CH_CAT_ICON = {
+  "Cleanser":"step-cleanser","Toner":"step-toner","Serum":"step-serum","Moisturizer":"step-moisturizer",
+  "Sunscreen":"step-sunscreen","Mask":"step-mask","Eye Cream":"step-eye","Spot Treatment":"step-treatment",
+  "Exfoliant":"step-exfoliate","Lip Care":"step-lip",
+  "Shampoo":"step-cleanser","Conditioner":"step-moisturizer","Hair Oil":"step-serum","Leave-In":"step-toner","Styling":"hair-wavy",
+  "Body Wash":"step-cleanser","Body Lotion":"step-moisturizer","Body Oil":"step-serum","Body Scrub":"step-exfoliate","Scrub":"step-exfoliate","Bath Soak":"bath","Soap":"bath","Deodorant":"spray-can",
+  "Lipstick":"step-lip","Lip Gloss":"step-lip","Lip Liner":"step-lip","Eyeshadow":"palette","Blush":"palette","Bronzer":"palette","Highlighter":"sparkles","Foundation":"step-moisturizer","Concealer":"step-serum","Primer":"step-serum","Powder":"palette","Setting Spray":"step-toner","Mascara":"step-eye","Eyeliner":"step-eye","Eyebrows":"step-eye","Remover":"step-cleanser","Tool":"paintbrush"
+};
+function chCatIcon(category, fallback, extraClass){
+  return icon(CH_CAT_ICON[category] || fallback || "sparkle", extraClass);
 }
